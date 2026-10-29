@@ -25,6 +25,7 @@
   align-items: center;
   justify-content: center;
   background-color: #ffffff;
+  isolation: isolate; /* Aisla el mix-blend-mode al canvas y fondo de este bloque */
 }
 
 /* Lienzo WebGL absoluto dentro del pin stage (sin salirse a otros bloques) */
@@ -48,7 +49,7 @@
   z-index: 20; /* Superpuesta sobre las fotos (pointer-events: none deja pasar el clic) */
   pointer-events: none;
   overflow: hidden;
-  mix-blend-mode: normal;
+  mix-blend-mode: difference; /* Efecto negativo / invertido dinámico */
 }
 
 .rolling-marquee__inner {
@@ -68,7 +69,7 @@
   font-family: 'Gloock', serif;
   font-size: clamp(3.5rem, 12vw, 9.5rem);
   text-transform: uppercase;
-  color: #0d0d0f; /* Texto negro para contraste sobre fondo blanco */
+  color: #ffffff; /* Con difference sobre fondo #fff se ve negro (#000), y sobre fotos oscuras se invierte a blanco */
   pointer-events: none;
   user-select: none;
 }
@@ -76,8 +77,8 @@
 .rolling-marquee__divider {
   font-family: sans-serif;
   font-weight: 200;
-  color: #0d0d0f;
-  opacity: 0.25;
+  color: #ffffff;
+  opacity: 0.35;
 }
 
 /* Carril vertical que desplaza las tarjetas interactivas de abajo hacia arriba */

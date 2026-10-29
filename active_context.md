@@ -13,11 +13,12 @@
 
 - **Fecha**: 2026-10-29
 - **Sesión**:
-  1. Experimento visual en bloque de portafolio: Fondo blanco (`#ffffff`) con marquesina en texto negro (`#0d0d0f`, `mix-blend-mode: normal`).
-  2. Aberración cromática por puntero con inercia y reactividad a velocidad (`pointer-aberration.ts`).
-  3. Transición de página de círculo expansivo estilo Interlude (`circle-transition.ts` + `CircleTransitionOverlay.astro`) hacia `/work/[slug]`.
-  4. Sustitución de fotos genéricas por temáticas auténticas (Vivir Mejor, Vive Latino, Ford Fiesta WRC, Guitar Hero Sprite, Corona Capital).
-- **Estado**: 🟢 Estable (`36 page(s) built in 1.38s`, 0 errores, dev activo en `http://localhost:4321/homev2`).
+  1. Marquesina con efecto invertido / negativo dinámico (`mix-blend-mode: difference` + color blanco sobre fondo blanco y fotos).
+  2. Experimento visual en bloque de portafolio: Fondo blanco (`#ffffff`) con aislamiento de capas (`isolation: isolate`).
+  3. Aberración cromática por puntero con inercia y reactividad a velocidad (`pointer-aberration.ts`).
+  4. Transición de página de círculo expansivo estilo Interlude (`circle-transition.ts` + `CircleTransitionOverlay.astro`) hacia `/work/[slug]`.
+  5. Sustitución de fotos genéricas por temáticas auténticas (Vivir Mejor, Vive Latino, Ford Fiesta WRC, Guitar Hero Sprite, Corona Capital).
+- **Estado**: 🟢 Estable (`36 page(s) built in 1.99s`, 0 errores, dev activo en `http://localhost:4321/homev2`).
 
 ---
 
