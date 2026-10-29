@@ -2,10 +2,11 @@
 /**
  * Component: HeroV2.astro
  * Hero Modular del Home V2:
- * - Puesto en tipografía Serif monumental (Gloock).
- * - Descripción calibrada en Sans (Inter) superior a párrafo estándar.
- * - Experimento 3D aislado desacoplado en el fondo (cargado a la derecha).
- * - Enlace discreto a GitHub del experimento en la esquina inferior derecha.
+ * - Arriba: Nombre "Omar Bermúdez"
+ * - Puesto: "Creative Front-End Lead" (en una línea en desktop, fuente Gloock)
+ * - Descripción: Párrafo ampliado en fuente Inter
+ * - En mobile: Contenido anclado arriba para que los legos caigan y respiren abajo.
+ * - Experimento 3D desacoplado de LEGOs con física de colisiones a pantalla completa.
  */
 import LegoPhysicsHero from "@/components/experiments/LegoPhysicsHero.astro";
 ---
@@ -18,13 +19,13 @@ import LegoPhysicsHero from "@/components/experiments/LegoPhysicsHero.astro";
     </slot>
   </div>
 
-  <!-- Contenido tipográfico principal (alineado a la izquierda) -->
+  <!-- Contenido tipográfico principal -->
   <div class="hero-v2-container">
     <div class="hero-v2-content">
-      <h1 class="hero-v2-role">
-        <span class="hero-v2-lead-line">Creative Front-End Lead</span>
-        <span class="hero-v2-sub-line">& Systems Architect</span>
-      </h1>
+      <div class="hero-v2-heading-group">
+        <span class="hero-v2-name">Omar Bermúdez</span>
+        <h1 class="hero-v2-role">Creative Front-End Lead</h1>
+      </div>
       <p class="hero-v2-desc">
         Construyendo arquitecturas digitales robustas, interfaces de alto rendimiento y experiencias interactivas.
       </p>
@@ -78,7 +79,7 @@ import LegoPhysicsHero from "@/components/experiments/LegoPhysicsHero.astro";
     flex-direction: column;
     justify-content: center;
     z-index: 2;
-    pointer-events: none; /* Deja pasar las interacciones del cursor hacia la física 3D */
+    pointer-events: none; /* Deja pasar interacciones al canvas de Legos */
   }
 
   .hero-v2-content {
@@ -89,23 +90,29 @@ import LegoPhysicsHero from "@/components/experiments/LegoPhysicsHero.astro";
     pointer-events: auto;
   }
 
+  .hero-v2-heading-group {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.5rem, 1.2vh, 1rem);
+  }
+
+  .hero-v2-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.6vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+    line-height: 1.1;
+  }
+
   .hero-v2-role {
     font-family: var(--font-serif);
-    font-size: clamp(2.4rem, 5.8vw, 5.8rem);
+    font-size: clamp(2.6rem, 6.4vw, 6.2rem);
     font-weight: 400;
-    line-height: 1.05;
+    line-height: 1.02;
     letter-spacing: -0.025em;
     color: var(--color-text-primary);
-  }
-
-  .hero-v2-lead-line {
-    display: block;
-    white-space: nowrap; /* Creative Front-End Lead siempre en una sola línea */
-  }
-
-  .hero-v2-sub-line {
-    display: block;
-    color: var(--color-text-muted);
+    white-space: nowrap; /* Creative Front-End Lead siempre en una sola línea en desktop */
   }
 
   .hero-v2-desc {
@@ -152,15 +159,32 @@ import LegoPhysicsHero from "@/components/experiments/LegoPhysicsHero.astro";
     color: var(--color-accent);
   }
 
+  /* Disposición Mobile: El texto anclado arriba para dejar los legos libres abajo */
   @media (max-width: 768px) {
+    .hero-v2-container {
+      justify-content: flex-start;
+      padding-top: clamp(3rem, 8vh, 5.5rem);
+    }
+
+    .hero-v2-role {
+      white-space: normal;
+      font-size: clamp(2.2rem, 9vw, 3.4rem);
+      line-height: 1.08;
+    }
+
     .hero-v2-content {
       max-width: 100%;
+      gap: 1.25rem;
     }
+
+    .hero-v2-desc {
+      font-size: 1.05rem;
+      max-width: 100%;
+    }
+
     .hero-v2-footer {
-      bottom: 1.5rem;
-      left: clamp(1.5rem, 5vw, 4rem);
-      right: auto;
+      bottom: 1.25rem;
+      right: clamp(1.5rem, 5vw, 4rem);
     }
   }
 </style>
-

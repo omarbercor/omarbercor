@@ -1,11 +1,11 @@
 /**
  * LEGO Physics Box — Componente Modular para Hero
  * Three.js + Rapier WASM Physics + Cursor Kinematic Push
- * Carga completa de las 24 piezas de /models/lego_bricks.glb a ancho completo.
+ * Carga de 24 piezas de /models/lego_bricks.glb con soporte adaptativo mobile.
  */
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import RAPIER from '@dimforge/rapier3d-compat';
+import { setupLegoScene, loadLegoTemplates } from './lego-loader';
 
 export interface LegoHeroOptions {
   canvas: HTMLCanvasElement;
@@ -18,33 +18,7 @@ export async function initLegoHeroPhysics({ canvas, brickCount = 55 }: LegoHeroO
   let isDestroyed = false;
   let animId = 0;
 
-  const renderer = new THREE.WebGLRenderer({
-    canvas,
-    antialias: true,
-    alpha: true,
-    powerPreference: 'high-performance',
-  });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(canvas.clientWidth, canvas.clientHeight);
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFShadowMap;
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(40, canvas.clientWidth / canvas.clientHeight, 0.1, 200);
-  camera.position.set(0, 0, 18);
-
-  const ambient = new THREE.AmbientLight(0xffffff, 2.2);
-  scene.add(ambient);
-
-  const dirLight = new THREE.DirectionalLight(0xfff8ee, 3.6);
-  dirLight.position.set(6, 14, 8);
-  dirLight.castShadow = true;
-  dirLight.shadow.mapSize.set(1024, 1024);
-  scene.add(dirLight);
-
-  const rimLight = new THREE.DirectionalLight(0x4cc9f0, 1.2);
-  rimLight.position.set(-8, 4, -8);
-  scene.add(rimLight);
+  const { renderer, scene, camera } = setupLegoScene(canvas);
 
   const world = new RAPIER.World({ x: 0.0, y: -14.0, z: 0.0 });
   world.timestep = 1 / 180;
@@ -61,6 +35,7 @@ export async function initLegoHeroPhysics({ canvas, brickCount = 55 }: LegoHeroO
     wallBodies.forEach((b) => world.removeRigidBody(b));
     wallBodies = [];
 
+    const isMobile = canvas.clientWidth <= 768;
     const aspect = canvas.clientWidth / canvas.clientHeight;
     const vFov = (camera.fov * Math.PI) / 180;
     const h = 2 * Math.tan(vFov / 2) * camera.position.z * 0.88;
@@ -68,17 +43,18 @@ export async function initLegoHeroPhysics({ canvas, brickCount = 55 }: LegoHeroO
     const d = 5;
     const t = 1;
 
-    // Caja a pantalla completa
+    // En mobile, la caja se posiciona en la mitad inferior para que el texto arriba quede libre
     const boxW = w * 0.98;
-    const boxH = h * 0.95;
+    const boxH = isMobile ? h * 0.48 : h * 0.95;
+    const centerY = isMobile ? -h * 0.24 : 0;
 
     const walls = [
-      { pos: [0, -boxH / 2, 0], size: [boxW / 2, t / 2, d / 2] },
-      { pos: [0, boxH / 2, 0], size: [boxW / 2, t / 2, d / 2] },
-      { pos: [-boxW / 2, 0, 0], size: [t / 2, boxH / 2, d / 2] },
-      { pos: [boxW / 2, 0, 0], size: [t / 2, boxH / 2, d / 2] },
-      { pos: [0, 0, -d / 2], size: [boxW / 2, boxH / 2, t / 2] },
-      { pos: [0, 0, d / 2], size: [boxW / 2, boxH / 2, t / 2] },
+      { pos: [0, centerY - boxH / 2, 0], size: [boxW / 2, t / 2, d / 2] },
+      { pos: [0, centerY + boxH / 2, 0], size: [boxW / 2, t / 2, d / 2] },
+      { pos: [-boxW / 2, centerY, 0], size: [t / 2, boxH / 2, d / 2] },
+      { pos: [boxW / 2, centerY, 0], size: [t / 2, boxH / 2, d / 2] },
+      { pos: [0, centerY, -d / 2], size: [boxW / 2, boxH / 2, t / 2] },
+      { pos: [0, centerY, d / 2], size: [boxW / 2, boxH / 2, t / 2] },
     ];
 
     walls.forEach(({ pos, size }) => {
@@ -90,46 +66,24 @@ export async function initLegoHeroPhysics({ canvas, brickCount = 55 }: LegoHeroO
 
   buildWalls();
 
-  // Extracción de las 24 piezas de LEGO auténticas del modelo GLB
-  const templates: { geometry: THREE.BufferGeometry; material: THREE.Material; bbox: THREE.Box3 }[] = [];
-  const loader = new GLTFLoader();
+  const templates = await loadLegoTemplates();
 
-  try {
-    const gltf = await loader.loadAsync('/models/lego_bricks.glb');
-    gltf.scene.traverse((child) => {
-      if ((child as THREE.Mesh).isMesh) {
-        const mesh = child as THREE.Mesh;
-        const geom = mesh.geometry.clone();
-        geom.center(); // Centra el centro de masa
-        geom.computeBoundingBox();
-        const bbox = geom.boundingBox!;
-
-        let mat: THREE.Material;
-        if (Array.isArray(mesh.material)) {
-          mat = mesh.material[0].clone();
-        } else {
-          mat = mesh.material.clone();
-        }
-        (mat as any).roughness = Math.max(0.12, ((mat as any).roughness ?? 0.4) - 0.1);
-        (mat as any).metalness = ((mat as any).metalness ?? 0) + 0.05;
-
-        templates.push({ geometry: geom, material: mat, bbox });
-      }
-    });
-  } catch (err) {
-    console.warn('[LegoHero] Error cargando modelo de LEGOs:', err);
-  }
-
-  const count = canvas.clientWidth < 768 ? Math.floor(brickCount / 2) : brickCount;
+  const isMobile = canvas.clientWidth <= 768;
+  const count = isMobile ? Math.floor(brickCount / 2) : brickCount;
   const aspect = canvas.clientWidth / canvas.clientHeight;
   const vFov = (camera.fov * Math.PI) / 180;
-  const boxW = 2 * Math.tan(vFov / 2) * camera.position.z * 0.88 * aspect * 0.95;
+  const totalH = 2 * Math.tan(vFov / 2) * camera.position.z * 0.88;
+  const boxW = totalH * aspect * 0.95;
+  const centerY = isMobile ? -totalH * 0.24 : 0;
+  const boxH = isMobile ? totalH * 0.48 : totalH * 0.95;
 
   for (let i = 0; i < count; i++) {
     const px = (Math.random() - 0.5) * (boxW * 0.85);
-    const py = Math.random() * 8 - 1;
+    const py = isMobile
+      ? centerY + (Math.random() - 0.2) * (boxH * 0.5)
+      : Math.random() * 8 - 1;
     const pz = (Math.random() - 0.5) * 3;
-    const scale = 0.65 + Math.random() * 0.25;
+    const scale = (isMobile ? 0.55 : 0.65) + Math.random() * 0.2;
 
     let mesh: THREE.Mesh;
     let hx = 0.5 * scale, hy = 0.3 * scale, hz = 0.5 * scale;
@@ -199,7 +153,13 @@ export async function initLegoHeroPhysics({ canvas, brickCount = 55 }: LegoHeroO
   function loop() {
     if (isDestroyed) return;
     currentHandPos.lerp(mousePos3D, 0.08);
-    mouseBody.setNextKinematicTranslation(currentHandPos);
+    if (mouseBody) {
+      mouseBody.setNextKinematicTranslation({
+        x: currentHandPos.x,
+        y: currentHandPos.y,
+        z: currentHandPos.z,
+      });
+    }
 
     for (let i = 0; i < 3; i++) world.step();
 
