@@ -13,12 +13,12 @@
 
 - **Fecha**: 2026-10-29
 - **Sesión**:
-  1. Centralización total de tokens en `src/styles/design-tokens.css` con soporte nativo de Light / Dark mode sin dependencias pesadas.
-  2. Definido fondo `#f5f5f5` (off-white contemporáneo) para Light Mode y `#0d0d0f` para Dark Mode.
-  3. Creado `src/utils/theme.ts` con persistencia en `localStorage`, detección de tema de SO, soporte Astro View Transitions y CustomEvent `themechange`.
-  4. Creado el módulo interactivo `DesignSystemShowcase.astro` al pie de `/homev2` con muestra en vivo de colores, tipografías, border radii y switcher Light/Dark.
-  5. Marquesina enrollable con efecto negativo dinámico (`difference`) adaptada automáticamente tanto al fondo blanco como al oscuro.
-- **Estado**: 🟢 Estable (`36 page(s) built in 2.10s`, 0 errores, dev activo en `http://localhost:4321/homev2`).
+  1. Separación del Sistema de Diseño en dos bloques dedicados al pie de `/homev2`:
+     - **Bloque 01: Paleta Cromática & Superficies**: Fondo `#f5f5f5` (Light) / `#0d0d0f` (Dark) con switch en vivo.
+     - **Arquitectura Recta**: Eliminado border-radius general (`0px` por defecto), dejando tokens opcionales disponibles (`4px`, `8px`, `16px`, `9999px`) para necesidades específicas.
+     - **Bloque 02: Tipografía & Jerarquías**: Texto gigante monumental (No-H en Gloock), H1, H2, H3, Párrafo, Small, Línea de código (en fuente Inter Sans), Bold e Italic.
+     - **Exclusivamente DOS fuentes**: Eliminada fuente monospace (`JetBrains Mono`), usando únicamente `'Gloock'` (Serif) y la familia `'Inter'` / `'Inter Tight'` (Sans).
+- **Estado**: 🟢 Estable (`36 page(s) built in 1.99s`, 0 errores, dev activo en `http://localhost:4321/homev2`).
 
 ---
 

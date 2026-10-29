@@ -1,46 +1,48 @@
 ---
 /**
  * Component: DesignSystemShowcase.astro
- * Apartado modular de Sistema de Diseño al pie de /homev2.
- * Expone la paleta cromática, escala tipográfica, tokens y switcher interactivo de Light/Dark mode.
+ * Apartado modular de Sistema de Diseño al pie de /homev2:
+ * 1. Bloque de Colores (Fondo #f5f5f5 / #0d0d0f, superficies, acento, bordes) + Radios opcionales (0px por defecto)
+ * 2. Bloque de Textos (Texto gigante No-H, H1, H2, H3, Párrafo, Small, Línea de código, Bold, Italic)
+ * Exclusivamente DOS familias tipográficas (Gloock Serif y Inter Sans), cero fuentes mono.
  */
 import "@/styles/components/design-system-showcase.css";
 
 const colors = [
   { token: "--color-bg", role: "Lienzo Background", hexLight: "#f5f5f5", hexDark: "#0d0d0f" },
-  { token: "--color-surface", role: "Superficie Tarjetas", hexLight: "#ffffff", hexDark: "#17171c" },
+  { token: "--color-surface", role: "Superficie Módulos", hexLight: "#ffffff", hexDark: "#17171c" },
   { token: "--color-text-primary", role: "Tinta Primaria", hexLight: "#121214", hexDark: "#FAF7F3" },
   { token: "--color-text-muted", role: "Texto Secundario", hexLight: "#5c5c66", hexDark: "#A1A1AA" },
   { token: "--color-accent", role: "Acento Bermellón", hexLight: "#F15D49", hexDark: "#F15D49" },
-  { token: "--color-border-line", role: "Borde y Separadores", hexLight: "rgba(18,18,20,0.12)", hexDark: "rgba(255,255,255,0.14)" },
+  { token: "--color-border-line", role: "Borde & Separadores", hexLight: "rgba(18,18,20,0.12)", hexDark: "rgba(255,255,255,0.14)" },
 ];
 
-const radii = [
-  { token: "--radius-chip", value: "6px", desc: "Badges y Chips técnicos" },
-  { token: "--radius-btn", value: "8px", desc: "Botones interactivos" },
-  { token: "--radius-card", value: "20px", desc: "Contenedores y Tarjetas" },
-  { token: "--radius-pill", value: "9999px", desc: "Docks y Tags redondeados" },
+const optionalRadii = [
+  { token: "--radius-base", value: "0px", label: "Default (Recto)" },
+  { token: "--radius-sm", value: "4px", label: "Sutil" },
+  { token: "--radius-md", value: "8px", label: "Medio" },
+  { token: "--radius-lg", value: "16px", label: "Grande" },
+  { token: "--radius-pill", value: "9999px", label: "Cápsula" },
 ];
 ---
 
 <section class="ds-section" id="design-system-block">
   <div class="ds-container">
-    <!-- ENCABEZADO Y CONTROLES DE TEMA -->
-    <header class="ds-header">
-      <div class="ds-header-top">
-        <span class="ds-badge">// SISTEMA DE DISEÑO & TOKENS</span>
+    
+    <!-- BLOQUE 1: COLORES & SUPERFICIES -->
+    <section class="ds-block" id="ds-colors">
+      <header class="ds-block-header">
+        <div>
+          <span class="ds-block-tag">01 / PALETA CROMÁTICA & SUPERFICIES</span>
+          <h2 class="ds-block-title">Colores & Modos de Luz</h2>
+        </div>
+
         <div class="ds-theme-controls" role="group" aria-label="Selector de Tema">
           <button type="button" class="ds-theme-btn" data-set-theme="light">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="5"></circle>
               <line x1="12" y1="1" x2="12" y2="3"></line>
               <line x1="12" y1="21" x2="12" y2="23"></line>
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-              <line x1="1" y1="12" x2="3" y2="12"></line>
-              <line x1="21" y1="12" x2="23" y2="12"></line>
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
             </svg>
             Light (#f5f5f5)
           </button>
@@ -51,16 +53,8 @@ const radii = [
             Dark (#0d0d0f)
           </button>
         </div>
-      </div>
-      <h2 class="ds-title">Fundamentos Visuales & Variables Globales</h2>
-      <p class="ds-lead">
-        Todos los tokens están centralizados en <code>src/styles/design-tokens.css</code>. Modificar un valor aquí actualiza en cascada el lienzo, la tipografía monumental, los shaders de Three.js y los componentes de la interfaz.
-      </p>
-    </header>
+      </header>
 
-    <!-- PALETA CROMÁTICA -->
-    <div class="ds-block">
-      <span class="ds-block-title">01 / Paleta Cromática & Superficies Semánticas</span>
       <div class="ds-color-grid">
         {colors.map((c) => (
           <div class="ds-color-card">
@@ -73,83 +67,87 @@ const radii = [
           </div>
         ))}
       </div>
-    </div>
 
-    <!-- ESCALA TIPOGRÁFICA -->
-    <div class="ds-block">
-      <span class="ds-block-title">02 / Tipografías Oficiales & Escala Jerárquica</span>
+      <!-- Radios Opcionales en Reserva -->
+      <div>
+        <span class="ds-type-label" style="margin-bottom: 0.75rem;">Border Radius: 0px por defecto (Opciones disponibles para casos específicos)</span>
+        <div class="ds-radii-bar">
+          {optionalRadii.map((r) => (
+            <div class="ds-radius-sample">
+              <div class="ds-radius-box" style={`border-radius: ${r.value};`}></div>
+              <span class="ds-radius-label">{r.value} ({r.label})</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 2: JERARQUÍA DE TEXTOS & TIPOGRAFÍAS (SOLO DOS FUENTES: GLOOCK & INTER) -->
+    <section class="ds-block" id="ds-typography">
+      <header class="ds-block-header">
+        <div>
+          <span class="ds-block-tag">02 / SISTEMA TIPOGRÁFICO & JERARQUÍAS</span>
+          <h2 class="ds-block-title">Textos, Titulares & Escala Editorial</h2>
+        </div>
+        <span class="ds-type-label">Fuentes: Gloock (Serif) & Inter / Inter Tight (Sans)</span>
+      </header>
+
       <div class="ds-type-stack">
-        <div class="ds-type-row">
-          <div class="ds-type-meta">
-            <span>SERIF DISPLAY</span>
-            <span>•</span>
-            <span>Gloock (Self-hosted WOFF2)</span>
-          </div>
-          <div class="ds-sample-serif">Omar Bermúdez — Craft, Código & Dirección de Arte</div>
+        <!-- 1. TEXTO GIGANTE (NO H) -->
+        <div class="ds-type-item">
+          <span class="ds-type-label">Texto Gigante Monumental (No-H / Display Serif)</span>
+          <div class="ds-text-giant">OMAR BERMÚDEZ</div>
         </div>
 
-        <div class="ds-type-row">
-          <div class="ds-type-meta">
-            <span>TITULARES / ENCABEZADOS</span>
-            <span>•</span>
-            <span>Inter Tight (Variable WOFF2)</span>
-          </div>
-          <div class="ds-sample-display">Arquitectura Frontend, Experiencias 3D y WebGL a 60 FPS</div>
+        <!-- 2. H1 -->
+        <div class="ds-type-item">
+          <span class="ds-type-label">H1 — Titular Principal (Inter Tight 700)</span>
+          <h1 class="ds-h1">Dirección de Arte, Craft Digital & Arquitectura Frontend</h1>
         </div>
 
-        <div class="ds-type-row">
-          <div class="ds-type-meta">
-            <span>TEXTOS DE LECTURA / UI</span>
-            <span>•</span>
-            <span>Inter (Variable WOFF2)</span>
-          </div>
-          <p class="ds-sample-body">
-            Diseñado bajo ratios de lectura armónicos, alto contraste accesible (WCAG 2.2 AA) y espaciado negativo intencionado para brindar una experiencia pulida tanto en pantallas de alta densidad como en dispositivos móviles.
+        <!-- 3. H2 -->
+        <div class="ds-type-item">
+          <span class="ds-type-label">H2 — Titular de Sección (Inter Tight 700)</span>
+          <h2 class="ds-h2">Experiencias Inmersivas, WebGL a 60 FPS & Sistemas Modulares</h2>
+        </div>
+
+        <!-- 4. H3 -->
+        <div class="ds-type-item">
+          <span class="ds-type-label">H3 — Subtítulo / Módulo (Inter Tight 600)</span>
+          <h3 class="ds-h3">Proyectos Seleccionados, Laboratorio de Creatividad e Infraestructura</h3>
+        </div>
+
+        <!-- 5. PÁRRAFO REGULAR -->
+        <div class="ds-type-item">
+          <span class="ds-type-label">Párrafo Regular (Inter Regular 400 • 16px / 1rem)</span>
+          <p class="ds-paragraph">
+            Más de 15 años diseñando y construyendo productos digitales de alto impacto para marcas líderes globales. La precisión arquitectónica del software convive armónicamente con la dirección de arte experimental, logrando interfaces rápidas, accesibles (WCAG 2.2 AA) y memorables.
           </p>
         </div>
 
-        <div class="ds-type-row">
-          <div class="ds-type-meta">
-            <span>DATOS TÉCNICOS / CÓDIGO</span>
-            <span>•</span>
-            <span>JetBrains Mono</span>
-          </div>
-          <pre class="ds-sample-mono"><code>const systemTokens = &#123; theme: 'light', background: '#f5f5f5', accent: '#F15D49' &#125;;</code></pre>
-        </div>
-      </div>
-    </div>
-
-    <!-- COMPONENTES Y RADIOS -->
-    <div class="ds-block">
-      <span class="ds-block-title">03 / Primitivas de Interfaz & Border Radii</span>
-      <div class="ds-components-grid">
-        <div class="ds-comp-box">
-          <span class="ds-color-role">Botones Interactivos</span>
-          <div class="ds-comp-group">
-            <button type="button" class="ds-btn-primary">Acento Principal</button>
-            <button type="button" class="ds-btn-outline">Botón Contorno</button>
-          </div>
-          <div class="ds-comp-group">
-            <span class="ds-tag">Astro 7</span>
-            <span class="ds-tag">GSAP 3</span>
-            <span class="ds-tag">Three.js</span>
-            <span class="ds-tag">Lenis</span>
-          </div>
+        <!-- 6. TEXTO SMALL -->
+        <div class="ds-type-item">
+          <span class="ds-type-label">Small / Metadato Técnico (Inter 400 • 0.875rem)</span>
+          <small class="ds-small">Versión 2.0 • Ciudad de México • Especialista en Soluciones Web & Creative Engineering</small>
         </div>
 
-        <div class="ds-comp-box">
-          <span class="ds-color-role">Contrato de Border Radii</span>
-          <div class="ds-type-meta" style="flex-direction: column; gap: 0.5rem; align-items: flex-start;">
-            {radii.map((r) => (
-              <div>
-                <strong style="color: var(--color-accent); font-family: var(--font-mono);">{r.value}</strong>
-                <span> ({r.token}): {r.desc}</span>
-              </div>
-            ))}
+        <!-- 7. LÍNEA DE CÓDIGO (EN FUENTE INTER SANS, NO MONO) -->
+        <div class="ds-type-item">
+          <span class="ds-type-label">Línea de Código (Inter Sans con números tabulares • Sin fuente mono)</span>
+          <code class="ds-code-line">import &#123; applyTheme, initTheme &#125; from '@/utils/theme'; // Inicialización sin parpadeo</code>
+        </div>
+
+        <!-- 8. BOLD & ITALIC -->
+        <div class="ds-type-item">
+          <span class="ds-type-label">Variaciones de Énfasis: Bold (700) & Italic</span>
+          <div class="ds-inline-samples">
+            <span class="ds-bold-sample">Bold: Énfasis de alto impacto y peso visual para conceptos clave y llamados a la acción.</span>
+            <span class="ds-italic-sample">Italic: Modulación tonal poética y citas editoriales para matizar reflexiones y notas al margen.</span>
           </div>
         </div>
       </div>
-    </div>
+    </section>
+
   </div>
 </section>
 

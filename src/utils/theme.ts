@@ -53,3 +53,4 @@ export function initTheme(): void {
     applyTheme(getCurrentTheme());
   });
 }
+
