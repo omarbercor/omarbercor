@@ -22,7 +22,8 @@ import LegoPhysicsHero from "@/components/experiments/LegoPhysicsHero.astro";
   <div class="hero-v2-container">
     <div class="hero-v2-content">
       <h1 class="hero-v2-role">
-        Creative Front-End Lead & Systems Architect
+        <span class="hero-v2-lead-line">Creative Front-End Lead</span>
+        <span class="hero-v2-sub-line">& Systems Architect</span>
       </h1>
       <p class="hero-v2-desc">
         Construyendo arquitecturas digitales robustas, interfaces de alto rendimiento y experiencias interactivas.
@@ -70,7 +71,7 @@ import LegoPhysicsHero from "@/components/experiments/LegoPhysicsHero.astro";
     position: relative;
     width: 100%;
     height: 100%;
-    max-width: 1440px;
+    max-width: 1600px;
     margin: 0 auto;
     padding: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 5vw, 4rem);
     display: flex;
@@ -81,7 +82,7 @@ import LegoPhysicsHero from "@/components/experiments/LegoPhysicsHero.astro";
   }
 
   .hero-v2-content {
-    max-width: min(680px, 55vw);
+    max-width: min(1200px, 92vw);
     display: flex;
     flex-direction: column;
     gap: clamp(1.5rem, 3vh, 2.5rem);
@@ -90,11 +91,21 @@ import LegoPhysicsHero from "@/components/experiments/LegoPhysicsHero.astro";
 
   .hero-v2-role {
     font-family: var(--font-serif);
-    font-size: clamp(2.5rem, 5.5vw, 5.2rem);
+    font-size: clamp(2.4rem, 5.8vw, 5.8rem);
     font-weight: 400;
-    line-height: 1.02;
+    line-height: 1.05;
     letter-spacing: -0.025em;
     color: var(--color-text-primary);
+  }
+
+  .hero-v2-lead-line {
+    display: block;
+    white-space: nowrap; /* Creative Front-End Lead siempre en una sola línea */
+  }
+
+  .hero-v2-sub-line {
+    display: block;
+    color: var(--color-text-muted);
   }
 
   .hero-v2-desc {
@@ -103,7 +114,7 @@ import LegoPhysicsHero from "@/components/experiments/LegoPhysicsHero.astro";
     line-height: 1.45;
     color: var(--color-text-muted);
     font-weight: 400;
-    max-width: 580px;
+    max-width: 680px;
   }
 
   .hero-v2-footer {
@@ -152,3 +163,4 @@ import LegoPhysicsHero from "@/components/experiments/LegoPhysicsHero.astro";
     }
   }
 </style>
+
