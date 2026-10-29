@@ -13,12 +13,12 @@
 
 - **Fecha**: 2026-10-29
 - **Sesión**:
-  1. Regla visual estricta: **Cero bordes y cero separadores de línea en toda la interfaz** (a menos que se soliciten explícitamente).
-  2. Eliminados todos los `border`, `border-top`, `border-bottom`, `border-left` y divisores de líneas de `.v2-top-bar`, `.v2-hero-empty`, `.v2-hero-placeholder-card`, swatches, cards y jerarquía de textos.
-  3. Separación de módulos y elementos resuelta con espacio negativo puro, tipografía y contraste de planos de fondo.
-  4. Erradicado por completo `.v2-badge` (reemplazado por identificador limpio `Omar Bermúdez / Laboratorio`).
+  1. Erradicados todos los subtítulos/etiquetas superfluas montadas arriba de los títulos (`ds-block-tag`, `v2-hero-tag`, `ds-type-label`).
+  2. Los encabezados principales ahora lideran directamente (`01. Colores & Modos de Luz`, `02. Tipografía & Jerarquías`, `Espacio para Hero`) con notas/metadatos trasladados a pie sutil (`ds-type-caption`) por debajo del elemento.
+  3. Regla visual estricta: **Cero bordes y cero separadores de línea en toda la interfaz** (a menos que se soliciten explícitamente).
+  4. Separación de módulos y elementos resuelta con espacio negativo puro, tipografía y contraste de planos de fondo.
   5. Sistema de Diseño modular dividido en Bloque 01 (Colores/Luz) y Bloque 02 (Textos/2 fuentes únicas: Gloock Serif y familia Inter Sans).
-- **Estado**: 🟢 Estable (`36 page(s) built in 2.01s`, 0 errores, dev activo en `http://localhost:4321/homev2`).
+- **Estado**: 🟢 Estable (`36 page(s) built in 2.09s`, 0 errores, dev activo en `http://localhost:4321/homev2`).
 
 ---
 

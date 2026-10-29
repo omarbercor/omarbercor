@@ -115,14 +115,6 @@ html, body {
   transition: var(--theme-transition);
 }
 
-.v2-hero-tag {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #F15D49;
-}
-
 .v2-hero-title {
   font-family: 'Gloock', serif;
   font-size: 2rem;
