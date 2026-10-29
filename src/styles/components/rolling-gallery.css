@@ -109,7 +109,7 @@
   aspect-ratio: 14 / 9;
   text-decoration: none;
   cursor: pointer;
-  border-radius: 8px;
+  border-radius: var(--radius-card, 0px);
   outline: none;
   /* La textura la renderiza Three.js en la posición geométrica exacta */
   opacity: 0;
