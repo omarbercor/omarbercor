@@ -1,0 +1,154 @@
+---
+/**
+ * Component: HeroV2.astro
+ * Hero Modular del Home V2:
+ * - Puesto en tipografía Serif monumental (Gloock).
+ * - Descripción calibrada en Sans (Inter) superior a párrafo estándar.
+ * - Experimento 3D aislado desacoplado en el fondo (cargado a la derecha).
+ * - Enlace discreto a GitHub del experimento en la esquina inferior derecha.
+ */
+import LegoPhysicsHero from "@/components/experiments/LegoPhysicsHero.astro";
+---
+
+<section class="hero-v2-section" id="hero-block">
+  <!-- Experimento interactivo desacoplado en el fondo -->
+  <div class="hero-v2-stage">
+    <slot name="experiment">
+      <LegoPhysicsHero />
+    </slot>
+  </div>
+
+  <!-- Contenido tipográfico principal (alineado a la izquierda) -->
+  <div class="hero-v2-container">
+    <div class="hero-v2-content">
+      <h1 class="hero-v2-role">
+        Creative Front-End Lead & Systems Architect
+      </h1>
+      <p class="hero-v2-desc">
+        Construyendo arquitecturas digitales robustas, interfaces de alto rendimiento y experiencias interactivas.
+      </p>
+    </div>
+
+    <!-- Crédito discreto al repositorio en la esquina inferior derecha -->
+    <aside class="hero-v2-footer">
+      <a
+        href="https://github.com/omarbercor/lego_experiments"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hero-v2-credit"
+      >
+        <span>EXP / LEGO Physics</span>
+        <span class="hero-v2-credit-link">Ver en GitHub ↗</span>
+      </a>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .hero-v2-section {
+    position: relative;
+    width: 100vw;
+    height: 100dvh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    overflow: hidden;
+    transition: var(--theme-transition);
+  }
+
+  .hero-v2-stage {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  .hero-v2-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 5vw, 4rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 2;
+    pointer-events: none; /* Deja pasar las interacciones del cursor hacia la física 3D */
+  }
+
+  .hero-v2-content {
+    max-width: min(680px, 55vw);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.5rem, 3vh, 2.5rem);
+    pointer-events: auto;
+  }
+
+  .hero-v2-role {
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 5.5vw, 5.2rem);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    color: var(--color-text-primary);
+  }
+
+  .hero-v2-desc {
+    font-family: var(--font-body);
+    font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+    line-height: 1.45;
+    color: var(--color-text-muted);
+    font-weight: 400;
+    max-width: 580px;
+  }
+
+  .hero-v2-footer {
+    position: absolute;
+    bottom: clamp(1.5rem, 4vh, 3rem);
+    right: clamp(1.5rem, 5vw, 4rem);
+    display: flex;
+    align-items: center;
+    pointer-events: auto;
+  }
+
+  .hero-v2-credit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-body);
+    font-size: var(--text-micro);
+    color: var(--color-text-subtle);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.25s ease;
+  }
+
+  .hero-v2-credit:hover {
+    color: var(--color-accent);
+  }
+
+  .hero-v2-credit-link {
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+
+  .hero-v2-credit:hover .hero-v2-credit-link {
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 768px) {
+    .hero-v2-content {
+      max-width: 100%;
+    }
+    .hero-v2-footer {
+      bottom: 1.5rem;
+      left: clamp(1.5rem, 5vw, 4rem);
+      right: auto;
+    }
+  }
+</style>

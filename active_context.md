@@ -13,12 +13,17 @@
 
 - **Fecha**: 2026-10-29
 - **Sesión**:
-  1. Erradicados todos los subtítulos/etiquetas superfluas montadas arriba de los títulos (`ds-block-tag`, `v2-hero-tag`, `ds-type-label`).
-  2. Los encabezados principales ahora lideran directamente (`01. Colores & Modos de Luz`, `02. Tipografía & Jerarquías`, `Espacio para Hero`) con notas/metadatos trasladados a pie sutil (`ds-type-caption`) por debajo del elemento.
-  3. Regla visual estricta: **Cero bordes y cero separadores de línea en toda la interfaz** (a menos que se soliciten explícitamente).
-  4. Separación de módulos y elementos resuelta con espacio negativo puro, tipografía y contraste de planos de fondo.
-  5. Sistema de Diseño modular dividido en Bloque 01 (Colores/Luz) y Bloque 02 (Textos/2 fuentes únicas: Gloock Serif y familia Inter Sans).
-- **Estado**: 🟢 Estable (`36 page(s) built in 2.09s`, 0 errores, dev activo en `http://localhost:4321/homev2`).
+  1. Implementado el nuevo **Hero Modular V2** (`HeroV2.astro`):
+     - **Puesto**: `Creative Front-End Lead & Systems Architect` en tipografía Serif monumental (`Gloock`).
+     - **Descripción**: `Construyendo arquitecturas digitales robustas, interfaces de alto rendimiento y experiencias interactivas.` en tipografía Sans (`Inter`) superior al párrafo regular.
+     - **Crédito Discreto**: Enlace en la esquina inferior derecha a `https://github.com/omarbercor/lego_experiments`.
+  2. Integrado experimento 3D desacoplado de **Física de Legos con Rapier3D** (`LegoPhysicsHero.astro` + `lego-physics.ts`):
+     - Bloques 3D auténticos cargados desde `public/models/lego_bricks.glb` con colisiones físicas de gravedad.
+     - Bloques cargados hacia la derecha de la pantalla para balancear la lectura del texto a la izquierda.
+     - Esfera kinemática suave que permite empujar y dispersar los bloques con el cursor.
+     - Arquitectura 100% aislada intercambiable por cualquier otro experimento a través de slots o componentes.
+  3. Eliminada por completo la topbar fija para otorgar máxima limpieza al inicio del viewport.
+- **Estado**: 🟢 Estable (`36 page(s) built in 2.39s`, 0 errores, dev activo en `http://localhost:4321/homev2`).
 
 ---
 

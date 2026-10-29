@@ -13,6 +13,7 @@ import "@/styles/homev2.css";
 import { ClientRouter } from 'astro:transitions';
 import FilmGrainOverlay from "@/components/ui/FilmGrainOverlay.astro";
 import CircleTransitionOverlay from "@/components/ui/CircleTransitionOverlay.astro";
+import HeroV2 from "@/components/home/HeroV2.astro";
 import RollingProjectsGallery from "@/components/home/RollingProjectsGallery.astro";
 import DesignSystemShowcase from "@/components/home/DesignSystemShowcase.astro";
 import { SITE_OPTICS_CONFIG } from "@/config/site-optics";
@@ -57,33 +58,8 @@ const unsplashImages = [
     <!-- Grano analógico continuo global -->
     <FilmGrainOverlay />
 
-    <header class="v2-top-bar">
-      <div class="v2-brand">
-        <span class="v2-brand-name">Omar Bermúdez</span>
-        <span class="v2-brand-sep">/</span>
-        <span class="v2-brand-sub">Laboratorio</span>
-      </div>
-      <a href="/" class="v2-back-link">← Volver al Home Principal</a>
-    </header>
-
-    <!-- BLOQUE 1: ESPACIO VACÍO HERO (90DVH) -->
-    <section class="v2-hero-empty" id="hero-block">
-      <div class="v2-hero-placeholder-card">
-        <h1 class="v2-hero-title">Espacio para Hero</h1>
-        <p class="v2-hero-desc">
-          Área reservada para la propuesta principal. Haz scroll hacia abajo
-          para interactuar con el
-          <strong
-            >Bloque 02: Galería de Proyectos Enrollables (Codrops Demo 8 en
-            100dvh)</strong
-          >.
-        </p>
-      </div>
-      <div class="v2-scroll-hint">
-        <span>Scroll a Proyectos 3D</span>
-        <div class="v2-scroll-indicator"></div>
-      </div>
-    </section>
+    <!-- BLOQUE 1: HERO MODULAR CON EXPERIMENTO 3D DESACOPLADO -->
+    <HeroV2 />
 
     <!-- BLOQUE FUNCIONAL: GALERÍA DE PROYECTOS ENROLLABLES 3D & MARQUESINA -->
     <RollingProjectsGallery />
