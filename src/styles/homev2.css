@@ -53,16 +53,30 @@ html, body {
   transition: var(--theme-transition);
 }
 
-.v2-badge {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+.v2-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+}
+
+.v2-brand-name {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+}
+
+.v2-brand-sep {
+  color: var(--color-text-subtle);
+  font-size: 0.8em;
+}
+
+.v2-brand-sub {
+  color: var(--color-text-muted);
+  font-size: var(--text-micro);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #F15D49;
-  background: rgba(241, 93, 73, 0.12);
-  padding: 0.3rem 0.85rem;
-  border-radius: 999px;
-  border: 1px solid rgba(241, 93, 73, 0.3);
 }
 
 .v2-back-link {

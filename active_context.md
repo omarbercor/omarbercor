@@ -13,12 +13,14 @@
 
 - **Fecha**: 2026-10-29
 - **Sesión**:
-  1. Separación del Sistema de Diseño en dos bloques dedicados al pie de `/homev2`:
+  1. Erradicado por completo `.v2-badge` (eliminado el estilo de píldora/sticker rojo de la barra superior).
+  2. Implementada cabecera minimalista y limpia (`Omar Bermúdez / Laboratorio`) con tipografía sutil y enlace directo de retorno.
+  3. Separación del Sistema de Diseño en dos bloques dedicados al pie de `/homev2`:
      - **Bloque 01: Paleta Cromática & Superficies**: Fondo `#f5f5f5` (Light) / `#0d0d0f` (Dark) con switch en vivo.
      - **Arquitectura Recta**: Eliminado border-radius general (`0px` por defecto), dejando tokens opcionales disponibles (`4px`, `8px`, `16px`, `9999px`) para necesidades específicas.
      - **Bloque 02: Tipografía & Jerarquías**: Texto gigante monumental (No-H en Gloock), H1, H2, H3, Párrafo, Small, Línea de código (en fuente Inter Sans), Bold e Italic.
      - **Exclusivamente DOS fuentes**: Eliminada fuente monospace (`JetBrains Mono`), usando únicamente `'Gloock'` (Serif) y la familia `'Inter'` / `'Inter Tight'` (Sans).
-- **Estado**: 🟢 Estable (`36 page(s) built in 1.99s`, 0 errores, dev activo en `http://localhost:4321/homev2`).
+- **Estado**: 🟢 Estable (`36 page(s) built in 2.14s`, 0 errores, dev activo en `http://localhost:4321/homev2`).
 
 ---
 
