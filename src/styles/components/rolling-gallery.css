@@ -10,8 +10,8 @@
 .rolling-gallery-section {
   position: relative;
   width: 100%;
-  background-color: #0d0d0f;
-  color: #FAF7F3;
+  background-color: #ffffff;
+  color: #0d0d0f;
   z-index: 10;
 }
 
@@ -24,7 +24,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #0d0d0f;
+  background-color: #ffffff;
 }
 
 /* Lienzo WebGL absoluto dentro del pin stage (sin salirse a otros bloques) */
@@ -45,10 +45,10 @@
   left: 0;
   width: 100%;
   transform: translateY(-50%);
-  z-index: 10; /* Detrás de las tarjetas interactivas (z-index 15) para que el click en fotos funcione siempre */
+  z-index: 20; /* Superpuesta sobre las fotos (pointer-events: none deja pasar el clic) */
   pointer-events: none;
   overflow: hidden;
-  mix-blend-mode: difference;
+  mix-blend-mode: normal;
 }
 
 .rolling-marquee__inner {
@@ -68,7 +68,7 @@
   font-family: 'Gloock', serif;
   font-size: clamp(3.5rem, 12vw, 9.5rem);
   text-transform: uppercase;
-  color: #FAF7F3;
+  color: #0d0d0f; /* Texto negro para contraste sobre fondo blanco */
   pointer-events: none;
   user-select: none;
 }
@@ -76,7 +76,8 @@
 .rolling-marquee__divider {
   font-family: sans-serif;
   font-weight: 200;
-  opacity: 0.35;
+  color: #0d0d0f;
+  opacity: 0.25;
 }
 
 /* Carril vertical que desplaza las tarjetas interactivas de abajo hacia arriba */
