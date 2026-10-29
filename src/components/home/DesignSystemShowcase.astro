@@ -1,0 +1,189 @@
+---
+/**
+ * Component: DesignSystemShowcase.astro
+ * Apartado modular de Sistema de Diseño al pie de /homev2.
+ * Expone la paleta cromática, escala tipográfica, tokens y switcher interactivo de Light/Dark mode.
+ */
+import "@/styles/components/design-system-showcase.css";
+
+const colors = [
+  { token: "--color-bg", role: "Lienzo Background", hexLight: "#f5f5f5", hexDark: "#0d0d0f" },
+  { token: "--color-surface", role: "Superficie Tarjetas", hexLight: "#ffffff", hexDark: "#17171c" },
+  { token: "--color-text-primary", role: "Tinta Primaria", hexLight: "#121214", hexDark: "#FAF7F3" },
+  { token: "--color-text-muted", role: "Texto Secundario", hexLight: "#5c5c66", hexDark: "#A1A1AA" },
+  { token: "--color-accent", role: "Acento Bermellón", hexLight: "#F15D49", hexDark: "#F15D49" },
+  { token: "--color-border-line", role: "Borde y Separadores", hexLight: "rgba(18,18,20,0.12)", hexDark: "rgba(255,255,255,0.14)" },
+];
+
+const radii = [
+  { token: "--radius-chip", value: "6px", desc: "Badges y Chips técnicos" },
+  { token: "--radius-btn", value: "8px", desc: "Botones interactivos" },
+  { token: "--radius-card", value: "20px", desc: "Contenedores y Tarjetas" },
+  { token: "--radius-pill", value: "9999px", desc: "Docks y Tags redondeados" },
+];
+---
+
+<section class="ds-section" id="design-system-block">
+  <div class="ds-container">
+    <!-- ENCABEZADO Y CONTROLES DE TEMA -->
+    <header class="ds-header">
+      <div class="ds-header-top">
+        <span class="ds-badge">// SISTEMA DE DISEÑO & TOKENS</span>
+        <div class="ds-theme-controls" role="group" aria-label="Selector de Tema">
+          <button type="button" class="ds-theme-btn" data-set-theme="light">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            Light (#f5f5f5)
+          </button>
+          <button type="button" class="ds-theme-btn" data-set-theme="dark">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            Dark (#0d0d0f)
+          </button>
+        </div>
+      </div>
+      <h2 class="ds-title">Fundamentos Visuales & Variables Globales</h2>
+      <p class="ds-lead">
+        Todos los tokens están centralizados en <code>src/styles/design-tokens.css</code>. Modificar un valor aquí actualiza en cascada el lienzo, la tipografía monumental, los shaders de Three.js y los componentes de la interfaz.
+      </p>
+    </header>
+
+    <!-- PALETA CROMÁTICA -->
+    <div class="ds-block">
+      <span class="ds-block-title">01 / Paleta Cromática & Superficies Semánticas</span>
+      <div class="ds-color-grid">
+        {colors.map((c) => (
+          <div class="ds-color-card">
+            <div class="ds-color-swatch" style={`background-color: var(${c.token});`}></div>
+            <div class="ds-color-meta">
+              <span class="ds-color-token">{c.token}</span>
+              <span class="ds-color-role">{c.role}</span>
+              <span class="ds-color-value">L: {c.hexLight} | D: {c.hexDark}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- ESCALA TIPOGRÁFICA -->
+    <div class="ds-block">
+      <span class="ds-block-title">02 / Tipografías Oficiales & Escala Jerárquica</span>
+      <div class="ds-type-stack">
+        <div class="ds-type-row">
+          <div class="ds-type-meta">
+            <span>SERIF DISPLAY</span>
+            <span>•</span>
+            <span>Gloock (Self-hosted WOFF2)</span>
+          </div>
+          <div class="ds-sample-serif">Omar Bermúdez — Craft, Código & Dirección de Arte</div>
+        </div>
+
+        <div class="ds-type-row">
+          <div class="ds-type-meta">
+            <span>TITULARES / ENCABEZADOS</span>
+            <span>•</span>
+            <span>Inter Tight (Variable WOFF2)</span>
+          </div>
+          <div class="ds-sample-display">Arquitectura Frontend, Experiencias 3D y WebGL a 60 FPS</div>
+        </div>
+
+        <div class="ds-type-row">
+          <div class="ds-type-meta">
+            <span>TEXTOS DE LECTURA / UI</span>
+            <span>•</span>
+            <span>Inter (Variable WOFF2)</span>
+          </div>
+          <p class="ds-sample-body">
+            Diseñado bajo ratios de lectura armónicos, alto contraste accesible (WCAG 2.2 AA) y espaciado negativo intencionado para brindar una experiencia pulida tanto en pantallas de alta densidad como en dispositivos móviles.
+          </p>
+        </div>
+
+        <div class="ds-type-row">
+          <div class="ds-type-meta">
+            <span>DATOS TÉCNICOS / CÓDIGO</span>
+            <span>•</span>
+            <span>JetBrains Mono</span>
+          </div>
+          <pre class="ds-sample-mono"><code>const systemTokens = &#123; theme: 'light', background: '#f5f5f5', accent: '#F15D49' &#125;;</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPONENTES Y RADIOS -->
+    <div class="ds-block">
+      <span class="ds-block-title">03 / Primitivas de Interfaz & Border Radii</span>
+      <div class="ds-components-grid">
+        <div class="ds-comp-box">
+          <span class="ds-color-role">Botones Interactivos</span>
+          <div class="ds-comp-group">
+            <button type="button" class="ds-btn-primary">Acento Principal</button>
+            <button type="button" class="ds-btn-outline">Botón Contorno</button>
+          </div>
+          <div class="ds-comp-group">
+            <span class="ds-tag">Astro 7</span>
+            <span class="ds-tag">GSAP 3</span>
+            <span class="ds-tag">Three.js</span>
+            <span class="ds-tag">Lenis</span>
+          </div>
+        </div>
+
+        <div class="ds-comp-box">
+          <span class="ds-color-role">Contrato de Border Radii</span>
+          <div class="ds-type-meta" style="flex-direction: column; gap: 0.5rem; align-items: flex-start;">
+            {radii.map((r) => (
+              <div>
+                <strong style="color: var(--color-accent); font-family: var(--font-mono);">{r.value}</strong>
+                <span> ({r.token}): {r.desc}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { getCurrentTheme, applyTheme } from '@/utils/theme';
+
+  function setupThemeControls() {
+    const current = getCurrentTheme();
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-set-theme]');
+
+    function updateActiveState(activeTheme: string) {
+      buttons.forEach(btn => {
+        const theme = btn.getAttribute('data-set-theme');
+        btn.classList.toggle('is-active', theme === activeTheme);
+      });
+    }
+
+    updateActiveState(current);
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetTheme = btn.getAttribute('data-set-theme') as 'light' | 'dark';
+        if (targetTheme) {
+          applyTheme(targetTheme);
+          updateActiveState(targetTheme);
+        }
+      });
+    });
+
+    window.addEventListener('themechange', ((e: CustomEvent) => {
+      updateActiveState(e.detail.theme);
+    }) as EventListener);
+  }
+
+  setupThemeControls();
+  document.addEventListener('astro:page-load', setupThemeControls);
+</script>

@@ -1,4 +1,4 @@
-> Last Updated: 2026-10-29 | Version: 3.4 | Fase: Experimento Fondo Blanco y Marquesina Negra en Carrusel V2
+> Last Updated: 2026-10-29 | Version: 3.5 | Fase: Sistema de Diseño Centralizado, Tokens Light/Dark (#f5f5f5) y Showcase
 
 # Active Context — RAM y Memoria Persistente del Proyecto
 
@@ -13,12 +13,12 @@
 
 - **Fecha**: 2026-10-29
 - **Sesión**:
-  1. Marquesina con efecto invertido / negativo dinámico (`mix-blend-mode: difference` + color blanco sobre fondo blanco y fotos).
-  2. Experimento visual en bloque de portafolio: Fondo blanco (`#ffffff`) con aislamiento de capas (`isolation: isolate`).
-  3. Aberración cromática por puntero con inercia y reactividad a velocidad (`pointer-aberration.ts`).
-  4. Transición de página de círculo expansivo estilo Interlude (`circle-transition.ts` + `CircleTransitionOverlay.astro`) hacia `/work/[slug]`.
-  5. Sustitución de fotos genéricas por temáticas auténticas (Vivir Mejor, Vive Latino, Ford Fiesta WRC, Guitar Hero Sprite, Corona Capital).
-- **Estado**: 🟢 Estable (`36 page(s) built in 1.99s`, 0 errores, dev activo en `http://localhost:4321/homev2`).
+  1. Centralización total de tokens en `src/styles/design-tokens.css` con soporte nativo de Light / Dark mode sin dependencias pesadas.
+  2. Definido fondo `#f5f5f5` (off-white contemporáneo) para Light Mode y `#0d0d0f` para Dark Mode.
+  3. Creado `src/utils/theme.ts` con persistencia en `localStorage`, detección de tema de SO, soporte Astro View Transitions y CustomEvent `themechange`.
+  4. Creado el módulo interactivo `DesignSystemShowcase.astro` al pie de `/homev2` con muestra en vivo de colores, tipografías, border radii y switcher Light/Dark.
+  5. Marquesina enrollable con efecto negativo dinámico (`difference`) adaptada automáticamente tanto al fondo blanco como al oscuro.
+- **Estado**: 🟢 Estable (`36 page(s) built in 2.10s`, 0 errores, dev activo en `http://localhost:4321/homev2`).
 
 ---
 

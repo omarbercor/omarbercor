@@ -10,9 +10,10 @@
 .rolling-gallery-section {
   position: relative;
   width: 100%;
-  background-color: #ffffff;
-  color: #0d0d0f;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
   z-index: 10;
+  transition: var(--theme-transition);
 }
 
 /* Escenario anclado a 100dvh durante la secuencia interactiva */
@@ -24,8 +25,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #ffffff;
+  background-color: var(--color-bg);
   isolation: isolate; /* Aisla el mix-blend-mode al canvas y fondo de este bloque */
+  transition: background-color 0.35s ease;
 }
 
 /* Lienzo WebGL absoluto dentro del pin stage (sin salirse a otros bloques) */

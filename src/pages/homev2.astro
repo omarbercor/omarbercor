@@ -8,11 +8,13 @@
  * 4. Bloque Óptico de Lente (10% periférico con estela de inercia)
  */
 import "@/styles/fonts.css";
+import "@/styles/design-tokens.css";
 import "@/styles/homev2.css";
 import { ClientRouter } from 'astro:transitions';
 import FilmGrainOverlay from "@/components/ui/FilmGrainOverlay.astro";
 import CircleTransitionOverlay from "@/components/ui/CircleTransitionOverlay.astro";
 import RollingProjectsGallery from "@/components/home/RollingProjectsGallery.astro";
+import DesignSystemShowcase from "@/components/home/DesignSystemShowcase.astro";
 import { SITE_OPTICS_CONFIG } from "@/config/site-optics";
 
 const unsplashImages = [
@@ -37,6 +39,15 @@ const unsplashImages = [
       type="font/woff2"
       crossorigin
     />
+    <script is:inline>
+      (function() {
+        const key = 'omarbercor_theme';
+        const saved = localStorage.getItem(key);
+        const theme = saved === 'light' || saved === 'dark' ? saved : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.style.colorScheme = theme;
+      })();
+    </script>
     <ClientRouter />
   </head>
   <body>
@@ -142,6 +153,9 @@ const unsplashImages = [
       </div>
     </section>
 
+    <!-- BLOQUE 4: SISTEMA DE DISEÑO, PALETA CROMÁTICA & INTERACTIVIDAD TOKENS -->
+    <DesignSystemShowcase />
+
     <script define:vars={{ images: unsplashImages }}>
       window.__UNSPLASH_GALLERY__ = images;
     </script>
@@ -149,6 +163,7 @@ const unsplashImages = [
     <script>
       import { initFilmGrain } from "@/motion/film-grain";
       import { initLensAberrationGallery } from "@/motion/lens-aberration";
+      import { initTheme } from "@/utils/theme";
       import { SITE_OPTICS_CONFIG } from "@/config/site-optics";
 
       let grainControls: {
@@ -165,6 +180,7 @@ const unsplashImages = [
       } | null = null;
 
       function setup() {
+        initTheme();
         grainControls = initFilmGrain("film-grain-canvas");
         const images = (window as any).__UNSPLASH_GALLERY__ || [];
         lensGallery = initLensAberrationGallery("lens-gallery-canvas", images);

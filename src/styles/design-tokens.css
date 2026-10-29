@@ -1,90 +1,150 @@
 /**
  * ============================================================================
  * DESIGN TOKENS — OMAR BERMÚDEZ DESIGN SYSTEM
- * Single Source of Truth para tipografías, escala de textos, espaciados,
- * radios y componentes atómicos de todo el ecosistema.
- * Basado en las directrices de .agents/.ai (Frontend Engineer & Project Core).
+ * Single Source of Truth para temas (Light / Dark), colores, tipografías,
+ * escala modular, espaciados y radios del ecosistema.
  * ============================================================================
  */
 
+/* --------------------------------------------------------------------------
+   1. TEMA LIGHT (POR DEFECTO): FONDO #F5F5F5 OFF-WHITE EDITORIAL
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme="light"] {
+  /* Lienzo y Superficies */
+  --color-bg: #f5f5f5;                  /* Fondo neutro sereno de lienzo */
+  --color-bg-alt: #eaeaea;              /* Fondo secundario para inputs o paneles */
+  --color-surface: #ffffff;             /* Superficie de tarjetas y módulos */
+  --color-surface-translucent: rgba(255, 255, 255, 0.82);
+  --color-chip-bg: rgba(18, 18, 20, 0.05);
+
+  /* Jerarquía de Texto */
+  --color-text-primary: #121214;        /* Tinta negra casi pura, alto contraste */
+  --color-text-muted: #5c5c66;          /* Gris templado para párrafos secundarios */
+  --color-text-subtle: #8e8e96;         /* Metadatos, fechas, notas sutiles */
+  --color-text-inverse: #f5f5f5;        /* Texto en fondos oscuros / botones */
+
+  /* Bordes y Líneas */
+  --color-border-subtle: rgba(18, 18, 20, 0.06);
+  --color-border-line: rgba(18, 18, 20, 0.12);
+  --color-border-strong: rgba(18, 18, 20, 0.22);
+
+  /* Acentos y Realces */
+  --color-accent: #F15D49;              /* Bermellón cálido editorial */
+  --color-accent-hover: #E04B37;
+  --color-accent-subtle: rgba(241, 93, 73, 0.10);
+  --color-accent-glow: rgba(241, 93, 73, 0.20);
+  --color-accent-contrast: #ffffff;
+
+  /* Aliases retrocompatibles para preservar módulos anteriores */
+  --bg-museum: var(--color-bg);
+  --bg-surface: var(--color-surface);
+  --bg-surface-translucent: var(--color-surface-translucent);
+  --bg-chip: var(--color-chip-bg);
+  --text-primary: var(--color-text-primary);
+  --text-muted: var(--color-text-muted);
+  --text-subtle: var(--color-text-subtle);
+  --border-subtle: var(--color-border-subtle);
+  --border-line: var(--color-border-line);
+  --border-strong: var(--color-border-strong);
+  --accent: var(--color-accent);
+  --accent-hover: var(--color-accent-hover);
+  --accent-glow: var(--color-accent-glow);
+}
+
+/* --------------------------------------------------------------------------
+   2. TEMA DARK: FONDO #0D0D0F PROFUNDO
+   -------------------------------------------------------------------------- */
+[data-theme="dark"] {
+  /* Lienzo y Superficies */
+  --color-bg: #0d0d0f;                  /* Negro carbón profundo */
+  --color-bg-alt: #141418;              /* Fondo secundario */
+  --color-surface: #17171c;             /* Superficie elevada */
+  --color-surface-translucent: rgba(23, 23, 28, 0.82);
+  --color-chip-bg: rgba(255, 255, 255, 0.06);
+
+  /* Jerarquía de Texto */
+  --color-text-primary: #FAF7F3;        /* Blanco cálido editorial */
+  --color-text-muted: #A1A1AA;          /* Gris perla para párrafos */
+  --color-text-subtle: #71717A;         /* Metadatos y notas */
+  --color-text-inverse: #121214;        /* Texto en fondos claros */
+
+  /* Bordes y Líneas */
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --color-border-line: rgba(255, 255, 255, 0.14);
+  --color-border-strong: rgba(255, 255, 255, 0.24);
+
+  /* Acentos */
+  --color-accent: #F15D49;
+  --color-accent-hover: #ff6e5b;
+  --color-accent-subtle: rgba(241, 93, 73, 0.16);
+  --color-accent-glow: rgba(241, 93, 73, 0.28);
+  --color-accent-contrast: #ffffff;
+
+  /* Aliases retrocompatibles */
+  --bg-museum: var(--color-bg);
+  --bg-surface: var(--color-surface);
+  --bg-surface-translucent: var(--color-surface-translucent);
+  --bg-chip: var(--color-chip-bg);
+  --text-primary: var(--color-text-primary);
+  --text-muted: var(--color-text-muted);
+  --text-subtle: var(--color-text-subtle);
+  --border-subtle: var(--color-border-subtle);
+  --border-line: var(--color-border-line);
+  --border-strong: var(--color-border-strong);
+  --accent: var(--color-accent);
+  --accent-hover: var(--color-accent-hover);
+  --accent-glow: var(--color-accent-glow);
+}
+
+/* --------------------------------------------------------------------------
+   3. FAMILIAS TIPOGRÁFICAS, ESCALA MODULAR Y RADIOS UNIVERSALES
+   -------------------------------------------------------------------------- */
 :root {
-  /* --------------------------------------------------------------------------
-     1. PALETA CROMÁTICA OFICIAL (MUSEUM EDITORIAL)
-     -------------------------------------------------------------------------- */
-  --bg-museum: #FAF7F3;          /* Lienzo editorial cálido y sereno */
-  --bg-surface: #FFFFFF;         /* Superficie de tarjetas y módulos */
-  --bg-surface-translucent: rgba(255, 255, 255, 0.72);
-  --bg-chip: rgba(18, 18, 20, 0.04); /* Fondo neutral estándar para chips */
-
-  --text-primary: #121214;       /* Tinta negra casi pura, alto contraste */
-  --text-muted: #5C5C66;         /* Gris templado para párrafos secundarios */
-  --text-subtle: #8E8E96;        /* Metadatos, fechas, roles sutiles */
-  
-  --border-subtle: rgba(18, 18, 20, 0.08);
-  --border-line: rgba(18, 18, 20, 0.12);
-  --border-strong: rgba(18, 18, 20, 0.18);
-
-  /* Color de Realce / Acento */
-  --accent: #F15D49;             /* Bermellón cálido editorial */
-  --accent-hover: #E04B37;
-  --accent-glow: rgba(241, 93, 73, 0.12);
-
-  /* --------------------------------------------------------------------------
-     2. FAMILIAS TIPOGRÁFICAS (EXCLUSIVAMENTE DOS)
-     - Titulares / Display: Inter Tight
-     - Textos normales / Body / UI: Inter
-     -------------------------------------------------------------------------- */
+  /* Familias Tipográficas */
+  --font-serif: 'Gloock', Georgia, serif;
   --font-display: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: var(--font-body); /* Normalizado a font-body para no usar fuentes adicionales */
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
   --font-sans: var(--font-body);
 
-  /* --------------------------------------------------------------------------
-     3. ESCALA DE TEXTOS Y PÁRRAFOS ESTANDARIZADA
-     -------------------------------------------------------------------------- */
-  /* Titulares Monumentales de Sección (PROYECTOS, TRAYECTORIA, PENSAMIENTOS, HABLEMOS) */
+  /* Escala Modular Tipográfica */
   --text-monument: clamp(3.2rem, 10vw, 8.5rem);
   --leading-monument: 0.88;
   --tracking-monument: -0.045em;
 
-  /* Encabezados de Sección Medios / Títulos de Módulo */
+  --text-h1: clamp(2.4rem, 5vw, 4.2rem);
   --text-h2: clamp(1.8rem, 3.2vw, 2.6rem);
   --text-h3: clamp(1.25rem, 1.8vw, 1.55rem);
   --text-h4: clamp(1.15rem, 1.5vw, 1.35rem);
 
-  /* Párrafos: Contrato Estricto Universal */
-  --text-lead: clamp(1.1rem, 2vw, 1.45rem); /* Subtítulos e introducciones */
+  --text-lead: clamp(1.1rem, 2vw, 1.45rem);
   --leading-lead: 1.45;
 
-  --text-base: 1rem;                       /* Párrafos y descripciones estándar */
+  --text-base: 1rem;
   --leading-base: 1.6;
 
-  --text-small: 0.875rem;                  /* Metadatos, roles, categorías */
+  --text-small: 0.875rem;
   --leading-small: 1.4;
 
-  --text-micro: 0.78rem;                   /* Chips, badges, tags técnicos */
+  --text-micro: 0.75rem;
   --leading-micro: 1.2;
 
-  /* --------------------------------------------------------------------------
-     4. BORDER-RADIUS ESTRICTO (SOLO 4 VALORES EN TODO EL SITIO)
-     -------------------------------------------------------------------------- */
-  --radius-chip: 6px;       /* Único radio para chips y badges técnicos */
-  --radius-btn: 8px;        /* Único radio para botones interactivos */
-  --radius-card: 24px;      /* Único radio para tarjetas, foto morfeable y contenedores */
-  --radius-pill: 9999px;    /* Elementos completamente redondeados (docks, avatars) */
+  /* Border-radius Estricto Universal */
+  --radius-chip: 6px;
+  --radius-btn: 8px;
+  --radius-card: 20px;
+  --radius-pill: 9999px;
 
-  /* --------------------------------------------------------------------------
-     5. SOMBRAS Y ELEVACIÓN EDITORIAL (APAGADAS: NINGUNA CAJA CON SOMBRA)
-     -------------------------------------------------------------------------- */
-  --shadow-subtle: none;
-  --shadow-card: none;
-  --shadow-float: none;
+  /* Sombras Editoriales */
+  --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.06);
+  --shadow-float: 0 20px 50px rgba(0, 0, 0, 0.12);
 
-  /* --------------------------------------------------------------------------
-     6. TEXTURA DE GRANO CREMOSO UNIVERSAL (ESTANDARIZADA)
-     Usa /assets/grain_transparent.png con fondo transparente.
-     No requiere multiplicadores ni filtros que alteren el tono base #F15D49.
-     -------------------------------------------------------------------------- */
+  /* Textura de Grano Universal */
   --texture-grain-img: url('/assets/grain_transparent.png');
-  --grain-size: 320px 320px; /* Tamaño consistente y calibrado */
+  --grain-size: 320px 320px;
+
+  /* Transición de Tema */
+  --theme-transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
 }
