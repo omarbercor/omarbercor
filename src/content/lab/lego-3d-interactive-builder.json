@@ -1,7 +1,7 @@
 {
   "order": 1,
-  "title": "Lego 3D Interactive Builder",
-  "tagline": "Parametric brick assembly with grid-snapping physics and procedural shaders.",
+  "title": "Constructor Interactivo de LEGO 3D",
+  "tagline": "Ensamblaje paramétrico de piezas con físicas de colisión en rejilla y shaders procedimentales.",
   "category": "3d-webgl",
   "categoryLabel": "3D & WebGL",
   "status": "Live Interactive",
@@ -9,13 +9,12 @@
     "Three.js",
     "WebGL",
     "TypeScript",
-    "Cannon-es Physics",
+    "Rapier / Física 3D",
     "GSAP Camera Tweening"
   ],
-  "description": "An interactive browser-based 3D workspace where users can assemble, snap, rotate, and color parametric Lego bricks in real time. Features accurate stud-to-tube collision meshes, instanced rendering for high brick counts, and studio HDRI lighting.",
-  "interactiveDetails": "Raycasting cursor plane snapping, dynamic color picker palette, orbital camera controls with damping, and one-click physics collapse mode.",
-  "highlightMetricOrFeature": "Instanced Mesh Rendering (> 5,000 bricks at steady 60 FPS)",
-  "githubUrl": "https://github.com/omarbercor",
-  "liveDemoUrl": "https://github.com/omarbercor",
+  "description": "Espacio de trabajo 3D interactivo en el navegador donde es posible ensamblar, encajar, rotar y colorear ladrillos LEGO en tiempo real. Incluye colisiones físicas precisas, renderizado instanciado para miles de bloques e iluminación de estudio.",
+  "interactiveDetails": "Raycasting sobre plano del cursor, selector dinámico de color, cámara orbital amortiguada y colapso físico con un clic.",
+  "highlightMetricOrFeature": "Renderizado instanciado (> 5,000 piezas estables a 60 FPS)",
+  "githubUrl": "https://github.com/omarbercor/lego_experiments",
   "date": "2024"
 }

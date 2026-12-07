@@ -1,14 +1,34 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getSortedProjects } from '@/lib/collections';
+import { toAbsoluteUrl } from '@/config/site-seo';
+import { buildBreadcrumbSchema, buildCollectionSchema } from '@/lib/seo-schema';
 import Chip from '@/components/ui/Chip.astro';
 
 const projects = await getSortedProjects();
+const pageTitle = 'Casos de Estudio & Proyectos — Omar Bermúdez';
+const pageDesc =
+  'Archivo de casos de estudio en arquitectura frontend, ingeniería de rendimiento y plataformas digitales para marcas líderes y proyectos de alta escala.';
+const pageUrl = toAbsoluteUrl(Astro.url.pathname, Astro.site);
+const schemas = [
+  buildCollectionSchema({
+    title: pageTitle,
+    description: pageDesc,
+    url: pageUrl,
+    items: projects.map((p) => ({ name: `${p.client}: ${p.title}`, path: `/work/${p.slug}/` })),
+  }),
+  buildBreadcrumbSchema([
+    { name: 'Inicio', path: '/' },
+    { name: 'Proyectos', path: '/work/' },
+  ]),
+];
 ---
 
 <BaseLayout
-  title="Casos de Estudio & Proyectos — Omar Bermúdez"
-  description="Archivo de casos de estudio en arquitectura frontend, ingeniería de rendimiento y plataformas digitales para marcas líderes y proyectos de alta escala."
+  title={pageTitle}
+  description={pageDesc}
+  ogImageAlt="Archivo de casos de estudio y proyectos — Omar Bermúdez"
+  jsonLd={schemas}
   bodyClass="writing-archive-page"
   showTopbar={true}
   backHref="/"

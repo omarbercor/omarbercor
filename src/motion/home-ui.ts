@@ -3,15 +3,23 @@ export function initServicesTabs(): void {
   const serviceCards = document.querySelectorAll<HTMLElement>('.service-dossier-card');
 
   serviceButtons.forEach((btn) => {
+    if (btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+
     btn.addEventListener('click', () => {
       const targetId = btn.getAttribute('data-service-target');
       if (!targetId) return;
 
-      serviceButtons.forEach((b) => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
+      serviceButtons.forEach((b) => {
+        const isCurrent = b === btn;
+        b.classList.toggle('is-active', isCurrent);
+        b.setAttribute('aria-selected', String(isCurrent));
+      });
 
       serviceCards.forEach((card) => {
-        card.classList.toggle('is-active', card.id === targetId);
+        const isMatch = card.id === targetId;
+        card.classList.toggle('is-active', isMatch);
+        card.hidden = !isMatch;
       });
     });
   });
@@ -22,6 +30,9 @@ export function initExperienceAccordion(): void {
   const expTriggers = document.querySelectorAll<HTMLButtonElement>('.exp-row-trigger');
 
   expTriggers.forEach((trigger) => {
+    if (trigger.dataset.bound === 'true') return;
+    trigger.dataset.bound = 'true';
+
     trigger.addEventListener('click', () => {
       const targetRow = trigger.closest<HTMLElement>('.experience-row');
       if (!targetRow) return;
@@ -40,4 +51,3 @@ export function initExperienceAccordion(): void {
     });
   });
 }
-

@@ -1,4 +1,4 @@
-> Last Updated: 2026-10-29 | Version: 3.8 | Fase: Calibración Óptica de Escenario 3D LEGOs (Profundidad Compacta + Suelo Alineado)
+> Last Updated: 2026-12-07 | Version: 5.1 | Fase: Producción Live — CloudPanel Oracle 001 + Local Runner ARM64 CI/CD
 
 # Active Context — RAM y Memoria Persistente del Proyecto
 
@@ -11,38 +11,35 @@
 
 ## 🗓️ Última Actualización
 
-- **Fecha**: 2026-10-29
-- **Sesión**:
-  1. **Alineación del suelo al viewport visible**:
-     - Se calculó la proyección cónica exacta de la cámara (`camera.position.z = 18`, `fov = 40`) al plano frontal (`z = +1.3`).
-     - El suelo (`floorY`) se colocó en `-visibleHFront + 0.85`, garantizando que todas las piezas reposen limpiamente dentro de la pantalla sin rebasar el borde inferior.
-  2. **Profundidad compacta interactiva (`boxD = 2.6`)**:
-     - Se redujo la profundidad excesiva de 8 unidades a 2.6 unidades (`z` de `-1.3` a `+1.3`), estilo vitrina frontal.
-     - La esfera cinemática del cursor (`ball(2.4)`) cubre del `z = -2.4` al `z = +2.4`, alcanzando el 100% de la profundidad del escenario. Ningún bloque queda inaccesible ni oculto al fondo; todos reaccionan al toque o cursor de inmediato.
-- **Estado**: 🟢 Estable (`36 page(s) built in 2.09s`, 0 errores en build, servidor dev activo en `http://localhost:4321/homev2`).
+- **Fecha**: 2026-12-07
+- **Sesión (Lanzamiento a Producción `omarbercor.com`)**:
+  1. **Limpieza quirúrgica de WordPress en `ooo-001-oracle`**:
+     - Eliminados los archivos/carpetas de WordPress en `/home/omarbercor/htdocs/omarbercor.com/` preservando intactas las carpetas `01_assets/`, `lab/`, `varios/` y `work/`.
+  2. **Self-Hosted Runner ARM64 + CI/CD**:
+     - Instalado y activo el servicio systemd `actions.runner.omarbercor-omarbercor.prod-oracle-omarbercor.service` bajo el usuario `omarbercor` (`arm64`).
+     - Creado `.github/workflows/deploy-production.yml` (`push` a `main`) que compila en limpio y sincroniza `./dist/` con `rsync --delete` excluyendo todas las carpetas heredadas preservadas.
+  3. **Ajuste de Nginx (`omarbercor.com.conf`)**:
+     - Priorizado `index index.html index.php;`, configurado `error_page 404 /404.html;` + `try_files $uri $uri/ =404;` y añadida extensión `.avif` a caché estática (manteniendo soporte PHP para demos heredadas).
+- **Estado**: 🟢 Producción Live (`https://omarbercor.com` con CI/CD automático en `main`).
 
 ---
 
 ## 🎯 Objetivo del Sprint Actual
 
-Secuencia maestra actualizada con Omar:
-1. ✅ **Sprint Modular (`1B`)**: Completado al 100% (`94/94` archivos fuente en `src/` bajo `< 200` líneas + Content Collections con Zod).
-2. ✅ **Sprint Rendimiento, CWV & Activos (`1A` sin SEO/GEO)**: Completado al 100% (fuentes `.woff2` locales, LCP inmediato, pipeline AVIF/WebP, localización de Unsplash y limpieza de activos/dependencias).
-3. ⏳ **Sprint Experiencia Awwwards, Motion 60 FPS, Accesibilidad & Visual QA (`2 y 3`)**:
-   - Hero Modular V2 con físicas LEGOs calibradas visual e interactivamente.
-   - Módulo Carrusel Enrollable 3D + Marquesina tipográfica + Aberración reactiva al puntero + Transición circular a single `/work/[slug]`.
-   - Experimento cromático: contraste fondo blanco (`#f5f5f5` / `#ffffff`) vs oscuro (`#0d0d0f`).
-   - Siguiente: Dock de navegación / enlaces o siguiente sección de la Home.
-4. **Sprint Final — SEO Técnico & GEO (`llms.txt`)**: Configurar `site` definitivo, `@astrojs/sitemap`, `SEOHead.astro` y `public/robots.txt` + `public/llms.txt`.
+1. ✅ **Sprint Modular (`1B`)**: Completado al 100% (`< 200` líneas + Content Collections con Zod).
+2. ✅ **Sprint Rendimiento, CWV & Activos (`1A`)**: Completado al 100%.
+3. ✅ **Sprint SEO Técnico, OG Tags & GEO (`llms.txt`)**: Completado al 100% (`site`, `@astrojs/sitemap`, `<SEOHead />`, JSON-LD, `robots.txt`, `llms.txt`).
+4. ✅ **Unificación CV → Home & QA Pre-Despliegue**: `[DEBT-006]` y `[DEBT-007]` cerrados + `404.astro`.
+5. ✅ **Despliegue & CI/CD en `omarbercor.com`**: Runner ARM64 + Workflow GitHub Actions + Nginx configurados.
 
 ---
 
 ## ✅ Completado en Esta Sesión
 
-1. **Suelo Óptico Seguro**: `floorY = -visibleHFront + 0.85` elimina todo rebase por el borde inferior.
-2. **Profundidad Vitrina Compacta**: `boxD = 2.6` permite que la esfera física del cursor alcance todas las capas Z de forma homogénea.
-3. **Control Cinemático Total**: Esfera cinemática con radio `2.4` interactúa con el 100% de los LEGOs (frontales y traseros).
-4. **Respeto a Reglas**: `src/motion/lego-physics.ts` en 193 líneas (< 200 líneas).
+1. **Limpieza WordPress**: Removido core de WordPress preservando `01_assets/`, `lab/`, `varios/` y `work/`.
+2. **Runner Local ARM64**: Registrado y corriendo como servicio systemd bajo `omarbercor`.
+3. **Pipeline `.github/workflows/deploy-production.yml`**: Despliegue automático con exclusiones exactas de `rsync`.
+4. **Nginx vHost**: Actualizado y recargado sin errores para servir Astro estático + `404.html`.
 
 ---
 
@@ -50,11 +47,10 @@ Secuencia maestra actualizada con Omar:
 
 | Módulo / Ruta | Estado | Notas |
 | :--- | :--- | :--- |
-| **Hero V2 (`/homev2`)** | 🟢 Estable & Calibrado | Físicas de LEGOs con suelo exacto y alcance total en profundidad Z. |
-| **Laboratorio V2 (`/homev2`)** | 🟢 Bloques Modulares | Hero 100% + Rolling Gallery 3D + Lente 10% + Grano + Showcase del Sistema de Diseño (sin bordes). |
-| **Single Work (`/work/[slug]`)** | 🟢 Conectado con Transición | Transición de círculo expansivo desde coordenadas exactas de clic. |
-| **Home V1 (`/`) & Rutas Base** | 🟢 Estable | Intacto y funcional; 0 interferencias con `/homev2`. |
-| **Código & Estilos (`src/`)** | 🟢 100% Modular | 100% de los módulos bajo `< 200` líneas; 0 warnings en build. |
+| **Producción (`https://omarbercor.com`)** | 🟢 Live + CI/CD | Cada `git push` a `main` compila y publica automáticamente vía runner local ARM64. |
+| **Home V1 (`/`) + Work / Writing / Lab** | 🟢 Production Ready | Ciclo GSAP limpio, WCAG/ARIA, SEO/OG completo, contenido español y JSON-LD. |
+| **Carpetas Heredadas (`/01_assets`, `/lab/*`, `/varios`, `/work/*`)** | 🟢 Protegidas | Excluidas explícitamente en `.github/workflows/deploy-production.yml`. |
+| **Laboratorio V2 (`/homev2`)** | 🟡 Experimental (`noindex`) | Excluido de `sitemap-0.xml` y `robots.txt`. |
 
 ---
 
@@ -62,13 +58,11 @@ Secuencia maestra actualizada con Omar:
 
 | ID | Descripción | Ubicación | Impacto / Riesgo | Prioridad |
 | :--- | :--- | :--- | :--- | :--- |
-| `[DEBT-006]` | Brecha Awwwards/A11y: `[data-magnetic]` sin LERP, falta Lenis/`gsap.matchMedia()`, `100vh` → `100dvh`, `375px` `.name-line`, 0 `prefers-reduced-motion`, 0 `:focus-visible`, ARIA en tabs/acordeón/split-text. | `src/styles/`, `src/motion/`, `src/components/home/` | Atacar en **Sprint Experiencia & QA**. | Alta |
-| `[DEBT-007]` | Contenido `lab/` en inglés dentro de `<html lang="es">`, links `#demo-*` rotos y retrato como cover de experimentos + falta suite Playwright. | `src/content/lab/*.json`, `src/pages/lab/[slug].astro` | Atacar en **Sprint Experiencia & QA**. | Alta |
-| `[DEBT-005]` | Infraestructura SEO & GEO: `site`, `@astrojs/sitemap`, `SEOHead.astro`, canonical, OG absoluto, JSON-LD, `robots.txt` y `llms.txt`. | `astro.config.mjs`, `src/layouts/BaseLayout.astro`, `public/` | **Pospuesto al final del proyecto**. | Baja (Diferido) |
+| `—` | *Sin deuda técnica crítica pendiente.* | — | Nota menor: `omar-bermudez-frontend-lead.jpg` está en `400×400 px` (reemplazable si se aporta archivo HD). | Baja |
 
 ---
 
 ## 📋 Próximas Acciones
 
-1. Probar en `http://localhost:4321/homev2`: verificar que ningún bloque rebase abajo y que todos se puedan tocar.
-2. Definir cabecera / dock minimalista de navegación.
+1. Monitorear el primer despliegue automático tras `git push origin main`.
+2. Reemplazar `src/assets/images/omar-bermudez-frontend-lead.jpg` por una versión HD (`1080×1080` o `1200×630`) cuando se cuente con ella.

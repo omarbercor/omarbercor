@@ -1,6 +1,6 @@
 ---
 /**
- * ServicesSplitStage — Bloque 05: Selector lateral interactivo y dossier detallado de servicios
+ * ServicesSplitStage — Bloque 06: Selector lateral interactivo y dossier detallado de servicios
  */
 import { services } from '@/data/services';
 import Chip from '@/components/ui/Chip.astro';
@@ -16,10 +16,14 @@ import Chip from '@/components/ui/Chip.astro';
     </header>
 
     <div class="services-split-stage">
-      <nav class="services-nav-list" aria-label="Catálogo de Servicios">
+      <div class="services-nav-list" role="tablist" aria-label="Catálogo de Servicios">
         {services.map((service, idx) => (
           <button
             class={`service-nav-btn ${idx === 0 ? 'is-active' : ''}`}
+            id={`tab-${service.id}`}
+            role="tab"
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            aria-controls={service.id}
             data-service-target={service.id}
             type="button"
           >
@@ -27,14 +31,20 @@ import Chip from '@/components/ui/Chip.astro';
               <span class="service-num">{service.number}</span>
               <span class="service-btn-title">{service.navTitle}</span>
             </div>
-            <span class="service-arrow">→</span>
+            <span class="service-arrow" aria-hidden="true">→</span>
           </button>
         ))}
-      </nav>
+      </div>
 
       <div class="service-dossier-wrap">
         {services.map((service, idx) => (
-          <article class={`service-dossier-card ${idx === 0 ? 'is-active' : ''}`} id={service.id}>
+          <article
+            class={`service-dossier-card ${idx === 0 ? 'is-active' : ''}`}
+            id={service.id}
+            role="tabpanel"
+            aria-labelledby={`tab-${service.id}`}
+            hidden={idx !== 0}
+          >
             <h3 class="dossier-headline">{service.headline}</h3>
             <p class="dossier-desc">{service.description}</p>
 

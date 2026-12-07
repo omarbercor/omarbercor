@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getSortedExperiments } from '@/lib/collections';
+import { resolveLocalImage } from '@/lib/images';
+import { DEFAULT_OG_IMAGE, parseSpanishDateToISO, toAbsoluteUrl } from '@/config/site-seo';
+import { buildBreadcrumbSchema, buildLabSchema } from '@/lib/seo-schema';
 import Chip from '@/components/ui/Chip.astro';
 import CodeBlock from '@/components/ui/CodeBlock.astro';
 import OptimizedMedia from '@/components/ui/OptimizedMedia.astro';
@@ -17,12 +20,39 @@ export async function getStaticPaths() {
 }
 
 const { experiment, nextExperiment } = Astro.props;
+const pageTitle = `Lab: ${experiment.title} — Omar Bermúdez`;
+const pageUrl = toAbsoluteUrl(Astro.url.pathname, Astro.site);
+const absOgImage = toAbsoluteUrl(resolveLocalImage(DEFAULT_OG_IMAGE)?.src ?? DEFAULT_OG_IMAGE, Astro.site);
+const dateCreated = parseSpanishDateToISO(experiment.date);
+const schemas = [
+  buildLabSchema({
+    title: experiment.title,
+    description: experiment.tagline,
+    url: pageUrl,
+    imageUrl: absOgImage,
+    category: experiment.categoryLabel,
+    dateCreated,
+    stack: experiment.techStack,
+    codeRepository: experiment.githubUrl,
+  }),
+  buildBreadcrumbSchema([
+    { name: 'Inicio', path: '/' },
+    { name: 'Lab', path: '/lab/' },
+    { name: experiment.title, path: `/lab/${experiment.slug}/` },
+  ]),
+];
 ---
 
 <BaseLayout
-  title={`Lab: ${experiment.title} — Omar Bermúdez`}
+  title={pageTitle}
   description={experiment.tagline}
+  ogImage={DEFAULT_OG_IMAGE}
+  ogImageAlt={`Experimento de laboratorio: ${experiment.title}`}
   ogType="article"
+  publishedTime={dateCreated}
+  section={experiment.categoryLabel}
+  tags={experiment.techStack}
+  jsonLd={schemas}
   showTopbar={true}
   backHref="/lab"
   backLabel="← Todos los experimentos"
@@ -32,7 +62,7 @@ const { experiment, nextExperiment } = Astro.props;
       <div class="article-hero-card">
         <div class="article-hero-media">
           <OptimizedMedia
-            src="/images/omar-profile.jpg"
+            src={DEFAULT_OG_IMAGE}
             alt={experiment.title}
             widths={[640, 1200, 1600]}
             sizes="(max-width: 1440px) 100vw, 1380px"

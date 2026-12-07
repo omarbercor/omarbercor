@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /homev2
+
+Sitemap: https://omarbercor.com/sitemap-index.xml

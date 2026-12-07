@@ -7,9 +7,9 @@ import { skills } from '@/data/skills';
 
 <section class="skills-stage" id="skills-section">
   <div class="skills-monument-wrap">
-    <h2 class="skills-monument-title" id="skills-monument-title">
+    <h2 class="skills-monument-title" id="skills-monument-title" aria-label="Skills">
       {['S', 'K', 'I', 'L', 'L', 'S'].map((letter) => (
-        <span class="letter">{letter}</span>
+        <span class="letter" aria-hidden="true">{letter}</span>
       ))}
     </h2>
   </div>

@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getSortedProjects } from '@/lib/collections';
+import { resolveLocalImage } from '@/lib/images';
+import { DEFAULT_OG_IMAGE, parseSpanishDateToISO, toAbsoluteUrl } from '@/config/site-seo';
+import { buildBreadcrumbSchema, buildCaseStudySchema } from '@/lib/seo-schema';
 import Chip from '@/components/ui/Chip.astro';
 import OptimizedMedia from '@/components/ui/OptimizedMedia.astro';
 import CaseStudyDossier from '@/components/work/CaseStudyDossier.astro';
@@ -17,13 +20,40 @@ export async function getStaticPaths() {
 }
 
 const { project, nextProject } = Astro.props;
+const pageTitle = `${project.client}: ${project.title} — Caso de Estudio — Omar Bermúdez`;
+const ogImg = project.heroImage || DEFAULT_OG_IMAGE;
+const pageUrl = toAbsoluteUrl(Astro.url.pathname, Astro.site);
+const absOgImage = toAbsoluteUrl(resolveLocalImage(ogImg)?.src ?? ogImg, Astro.site);
+const dateCreated = parseSpanishDateToISO(project.period);
+const schemas = [
+  buildCaseStudySchema({
+    title: `${project.client}: ${project.title}`,
+    description: project.tagline,
+    url: pageUrl,
+    imageUrl: absOgImage,
+    client: project.client,
+    category: project.category,
+    dateCreated,
+    stack: project.stack,
+  }),
+  buildBreadcrumbSchema([
+    { name: 'Inicio', path: '/' },
+    { name: 'Proyectos', path: '/work/' },
+    { name: project.title, path: `/work/${project.slug}/` },
+  ]),
+];
 ---
 
 <BaseLayout
-  title={`${project.client}: ${project.title} — Caso de Estudio — Omar Bermúdez`}
+  title={pageTitle}
   description={project.tagline}
-  ogImage={project.heroImage || '/images/omar-profile.jpg'}
+  ogImage={ogImg}
+  ogImageAlt={`${project.client} — ${project.title}`}
   ogType="article"
+  publishedTime={dateCreated}
+  section={project.category}
+  tags={project.stack}
+  jsonLd={schemas}
   bodyClass="writing-archive-page"
   showTopbar={true}
   backHref="/work"
@@ -34,7 +64,7 @@ const { project, nextProject } = Astro.props;
       <div class="article-hero-card">
         <div class="article-hero-media">
           <OptimizedMedia
-            src={project.heroImage || '/images/omar-profile.jpg'}
+            src={project.heroImage || DEFAULT_OG_IMAGE}
             alt={project.title}
             widths={[640, 1200, 1600]}
             sizes="(max-width: 1440px) 100vw, 1380px"

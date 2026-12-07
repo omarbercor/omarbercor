@@ -1,0 +1,38 @@
+# Omar Bermúdez Corona — Frontend Tech Lead & Desarrollador Senior Full-Stack
+
+> Portafolio técnico, trayectoria, servicios, casos de estudio y bitácora de ingeniería de Omar Bermúdez Corona, basado en Ciudad de México (CST, UTC-6). Más de 15 años de experiencia liderando iniciativas frontend, arquitectura de portales web de alto tráfico, optimización Core Web Vitals, estrategias CRO / A/B Testing, WordPress empresarial, automatización con n8n e IA e infraestructura en nube y servidores.
+
+## Resumen del Perfil
+- **Nombre**: Omar Bermúdez Corona
+- **Rol principal**: Frontend Tech Lead / Desarrollador Frontend Senior & Full-Stack
+- **Puesto actual**: Frontend Tech Lead / Desarrollador Frontend Senior en Jellyfish México (Febrero 2020 – Presente) y Arquitecto de Soluciones & Desarrollador Full-Stack como Consultor Independiente (Abril 2010 – Presente)
+- **Cuentas y marcas clave**: Walmart México, Lala, The Home Depot, Coca-Cola México, Ford México, L'Oréal, SEAT México, OCESA / Corona Capital
+- **Ubicación**: Ciudad de México, México
+- **Contacto directo**: omarbercor@gmail.com
+- **Formación activa**: Ruta de aprendizaje Google Cloud Associate Cloud Engineer (GCP ACE) — En curso; DevOps esencial; Cloud Computing; Marketing Digital
+
+## Habilidades y Servicios Principales
+1. **Arquitectura Frontend & Full-Stack**: React, Next.js, Astro, TypeScript, ES6+, HTML5, CSS3, SCSS, PWA, Accesibilidad Web, Node.js, PHP, Laravel, WordPress a la medida, WooCommerce, MySQL, Firebase y APIs REST.
+2. **Rendimiento, SEO Técnico & CRO**: Core Web Vitals, SEO técnico / AEO, Google Tag Manager (GTM), Google Analytics 4 (GA4), Adobe Target y pruebas A/B.
+3. **Automatización con n8n, IA & Datos**: Flujos con n8n, Node.js, integración de herramientas de IA, web scraping competitivo y digitalización automatizada.
+4. **Web Interactiva, 3D & UX/UI**: Three.js, WebGL, GSAP a 60 FPS, diseño responsivo y coordinación directa con equipos UX/UI.
+5. **Nube, Servidores & DevOps**: Google Cloud Platform (GCP), Oracle Cloud Infrastructure (OCI), VMs Linux, CloudPanel, Proxmox, Docker, Cloudflare (DNS, SSL, Zero Trust), Git / CI/CD y migraciones DNS / Google Workspace.
+
+## URLs Canónicas Principales
+- [Inicio / Portafolio](https://omarbercor.com/): Resumen profesional, skills, trayectoria de 9 roles, certificaciones, servicios, proyectos y artículos recientes.
+- [Proyectos y Casos de Estudio](https://omarbercor.com/work): Archivo de proyectos para marcas globales.
+- [Bitácora Técnica](https://omarbercor.com/writing): Ensayos sobre arquitectura web, IA local, soberanía de datos, DevOps y rendimiento.
+- [Laboratorio Técnico (Lab)](https://omarbercor.com/lab): Prototipos interactivos en WebGL, físicas 3D, scrapers autónomos y telemetría.
+
+## Casos de Estudio Destacados
+- [Corona Capital 2011](https://omarbercor.com/work/corona-capital-2011): Revelación de cartel en tiempo real y 30+ micro-entornos a pantalla completa para 80K+ asistentes.
+- [Ford Fiesta WRC Team](https://omarbercor.com/work/ford-fiesta-wrc-team): Experiencia interactiva móvil y arquitectura de campaña para Ford México (Bronce Mobile).
+- [Guitar Hero Sprite Rich Media](https://omarbercor.com/work/guitar-hero-sprite-richmedia): Pieza interactiva Rich Media y dinámicas de juego para Coca-Cola / Sprite.
+- [Vive Latino YouTube Masthead](https://omarbercor.com/work/vive-latino-youtube-masthead): Masthead interactivo de transmisión en vivo y alta concurrencia.
+- [Vivir Mejor Walmart GCP](https://omarbercor.com/work/vivir-mejor-walmart-gcp): Ecosistema editorial masivo de Walmart México en Google Cloud Platform y optimización CRO.
+
+## Perfiles Oficiales
+- LinkedIn: https://www.linkedin.com/in/omar-bermudez-dev/
+- GitHub: https://github.com/omarbercor/
+- CodePen: https://codepen.io/omarbercor
+- Upwork: https://www.upwork.com/o/profiles/users/_~01617e7e07d7a72e30/

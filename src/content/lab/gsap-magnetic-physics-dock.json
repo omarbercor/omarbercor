@@ -1,20 +1,19 @@
 {
   "order": 6,
-  "title": "Magnetic Micro-Interactions & Spring Dock",
-  "tagline": "Exploring organic cursor magnetism, spring-damper physics, and tactile UI feedback.",
+  "title": "Micro-interacciones Magnéticas & Dock con Resortes",
+  "tagline": "Exploración de magnetismo orgánico al puntero, física de resorte amortiguado y respuesta táctil en interfaz.",
   "category": "creative-ui",
-  "categoryLabel": "Creative UI",
+  "categoryLabel": "UI Creativa",
   "status": "Live Interactive",
   "techStack": [
     "GSAP QuickTo",
-    "Custom Spring Physics",
-    "Vanilla CSS",
+    "Física de Resortes",
+    "CSS Nativo",
     "Pointer Events"
   ],
-  "description": "A modular interaction kit demonstrating physics-based magnetic attraction. Elements calculate distance vectors from the pointer and smoothly pull toward the cursor with natural mass and momentum before springing back to their resting origins.",
-  "interactiveDetails": "Interactive playground with adjustable tension, friction, and magnetic radius sliders.",
-  "highlightMetricOrFeature": "High-performance GSAP quickSetter running at native display refresh rates (120Hz ready)",
+  "description": "Kit modular de interacción que demuestra atracción magnética basada en física. Los elementos calculan vectores de distancia respecto al puntero y se desplazan suavemente con masa e inercia natural antes de regresar a su posición original.",
+  "interactiveDetails": "Entorno interactivo con controles ajustables de tensión, fricción y radio de atracción magnética.",
+  "highlightMetricOrFeature": "Interpolación con GSAP quickTo ejecutándose a frecuencia nativa de pantalla (hasta 120Hz)",
   "githubUrl": "https://github.com/omarbercor",
-  "liveDemoUrl": "#demo-dock",
   "date": "2024"
 }

@@ -18,11 +18,16 @@ export function initManifestoReveal(): void {
   const manifestoSection = document.getElementById('manifesto');
   if (!manifestoText || !manifestoSection) return;
 
-  const rawContent = manifestoText.textContent || '';
-  const words = rawContent.trim().split(/\s+/);
-  manifestoText.innerHTML = words
-    .map((word) => `<span class="manifesto-word">${word}</span>`)
-    .join(' ');
+  if (manifestoText.dataset.splitDone !== 'true') {
+    const rawContent = manifestoText.textContent || '';
+    const trimmedContent = rawContent.trim();
+    const words = trimmedContent.split(/\s+/);
+    manifestoText.setAttribute('aria-label', trimmedContent);
+    manifestoText.innerHTML = words
+      .map((word) => `<span class="manifesto-word" aria-hidden="true">${word}</span>`)
+      .join(' ');
+    manifestoText.dataset.splitDone = 'true';
+  }
 
   const wordSpans = manifestoText.querySelectorAll('.manifesto-word');
   const manifestoTl = gsap.timeline({

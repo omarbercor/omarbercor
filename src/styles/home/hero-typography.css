@@ -6,7 +6,7 @@
   line-height: 0.80;
   letter-spacing: -0.045em;
   text-transform: uppercase;
-  font-size: clamp(3rem, 15vw, 13.5rem);
+  font-size: clamp(2.15rem, 13.8vw, 13.5rem);
   white-space: nowrap;
   position: relative;
   
@@ -23,8 +23,8 @@
   background-color: #121214;
   background-image: 
     linear-gradient(rgba(18, 18, 20, 0.93), rgba(18, 18, 20, 0.93)),
-    url('/assets/grain_transparent.png');
-  background-size: auto, 400px 400px;
+    var(--texture-grain-img);
+  background-size: auto, var(--grain-size);
   background-repeat: repeat;
   background-blend-mode: multiply;
   -webkit-background-clip: text;

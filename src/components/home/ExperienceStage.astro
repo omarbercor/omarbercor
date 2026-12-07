@@ -1,8 +1,9 @@
 ---
 /**
- * ExperienceStage — Bloque 07: Acordeón de trayectoria profesional y carrusel continuo de marcas
+ * ExperienceStage — Bloque 05: Acordeón de trayectoria profesional, certificaciones y marcas
  */
-import { experienceItems, brandLogos } from '@/data/experience';
+import { experienceItems } from '@/data/experience';
+import { certifications, brandLogos } from '@/data/certifications';
 import Chip from '@/components/ui/Chip.astro';
 ---
 
@@ -11,17 +12,18 @@ import Chip from '@/components/ui/Chip.astro';
     <header class="experience-header">
       <h2 class="experience-title">TRAYECTORIA & EXPERIENCIA</h2>
       <p class="experience-subtitle">
-        Más de una década y media liderando la intersección entre dirección de arte visual, ingeniería front-end, experimentación web y plataformas de alta demanda para marcas de escala global.
+        Más de 15 años liderando iniciativas frontend, arquitectura de portales de alto tráfico, optimización de conversión y plataformas digitales para marcas de escala global.
       </p>
     </header>
 
     <div class="experience-list">
-      {experienceItems.map((exp) => (
+      {experienceItems.map((exp, idx) => (
         <article class={`experience-row ${exp.defaultOpen ? 'is-open' : ''}`}>
           <button
             class="exp-row-trigger"
             type="button"
             aria-expanded={exp.defaultOpen ? 'true' : 'false'}
+            aria-controls={`exp-drawer-${idx}`}
           >
             <div class="exp-period">{exp.period}</div>
             <div class="exp-main">
@@ -31,7 +33,7 @@ import Chip from '@/components/ui/Chip.astro';
             <div class="exp-specialty">
               <span class="exp-specialty-title">{exp.specialty}</span>
             </div>
-            <div class="exp-toggle-icon">
+            <div class="exp-toggle-icon" aria-hidden="true">
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -44,7 +46,7 @@ import Chip from '@/components/ui/Chip.astro';
               </svg>
             </div>
           </button>
-          <div class="exp-drawer">
+          <div class="exp-drawer" id={`exp-drawer-${idx}`}>
             <div class="exp-drawer-inner">
               <div class="exp-detail-body">
                 <p class="exp-desc">{exp.description}</p>
@@ -58,6 +60,21 @@ import Chip from '@/components/ui/Chip.astro';
           </div>
         </article>
       ))}
+    </div>
+
+    <div class="experience-certs-wrap">
+      <h3 class="experience-certs-title">Certificaciones y formación continua</h3>
+      <div class="experience-certs-grid">
+        {certifications.map((cert) => (
+          <article class="cert-card">
+            <div class="cert-meta">
+              <span class="cert-category">{cert.category}</span>
+              {cert.status && <span class="cert-status">{cert.status}</span>}
+            </div>
+            <h4 class="cert-title">{cert.title}</h4>
+          </article>
+        ))}
+      </div>
     </div>
 
     <div class="experience-brands-wrap">
@@ -79,4 +96,3 @@ import Chip from '@/components/ui/Chip.astro';
     </div>
   </div>
 </section>
-

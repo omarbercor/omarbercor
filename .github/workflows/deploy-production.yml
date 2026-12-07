@@ -1,0 +1,56 @@
+name: Deploy to Production (Oracle CloudPanel)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: [self-hosted, prod-oracle-omarbercor]
+    env:
+      SITE_DOMAIN: omarbercor.com
+      TARGET_DIR: /home/omarbercor/htdocs/omarbercor.com
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies and build static Astro site
+        run: |
+          rm -rf dist .astro
+          npm ci
+          npm run build
+
+      - name: Sync dist to CloudPanel htdocs (preserving legacy assets)
+        run: |
+          rsync -az --delete \
+            --exclude='/.well-known/' \
+            --exclude='/01_assets/' \
+            --exclude='/varios/' \
+            --exclude='/work/book-assets/' \
+            --exclude='/work/cgi-bin/' \
+            --exclude='/work/.htaccess' \
+            --exclude='/work/.well-known/' \
+            --exclude='/lab/bio-form/' \
+            --exclude='/lab/form/' \
+            --exclude='/lab/form_irri/' \
+            --exclude='/lab/irri/' \
+            --exclude='/lab/landing/' \
+            --exclude='/lab/legolab/' \
+            --exclude='/lab/magicball/' \
+            --exclude='/lab/react/' \
+            --exclude='/lab/sprite/' \
+            --exclude='/lab/*.zip' \
+            --exclude='/lab/.DS_Store' \
+            ./dist/ "${TARGET_DIR}/"
+
+      - name: Verify production endpoints
+        run: |
+          curl -fsS --max-time 10 "https://${SITE_DOMAIN}/" > /dev/null
+          curl -fsS --max-time 10 "https://${SITE_DOMAIN}/sitemap-index.xml" > /dev/null
+          curl -fsS --max-time 10 "https://${SITE_DOMAIN}/robots.txt" > /dev/null
+          curl -fsS --max-time 10 "https://${SITE_DOMAIN}/llms.txt" > /dev/null

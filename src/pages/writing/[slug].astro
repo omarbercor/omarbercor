@@ -2,6 +2,9 @@
 import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getSortedArticles } from '@/lib/collections';
+import { resolveLocalImage } from '@/lib/images';
+import { DEFAULT_OG_IMAGE, parseSpanishDateToISO, toAbsoluteUrl } from '@/config/site-seo';
+import { buildArticleSchema, buildBreadcrumbSchema } from '@/lib/seo-schema';
 import Chip from '@/components/ui/Chip.astro';
 import OptimizedMedia from '@/components/ui/OptimizedMedia.astro';
 
@@ -18,13 +21,39 @@ export async function getStaticPaths() {
 
 const { article, nextArticle } = Astro.props;
 const { Content } = await render(article.entry);
+const fullTitle = `${article.title}${article.subtitle ? `: ${article.subtitle}` : ''}`;
+const ogImg = article.coverImage || DEFAULT_OG_IMAGE;
+const pageUrl = toAbsoluteUrl(Astro.url.pathname, Astro.site);
+const absOgImage = toAbsoluteUrl(resolveLocalImage(ogImg)?.src ?? ogImg, Astro.site);
+const publishedTime = parseSpanishDateToISO(article.date);
+const schemas = [
+  buildArticleSchema({
+    title: fullTitle,
+    description: article.excerpt,
+    url: pageUrl,
+    imageUrl: absOgImage,
+    datePublished: publishedTime,
+    category: article.category,
+    tags: article.tags,
+  }),
+  buildBreadcrumbSchema([
+    { name: 'Inicio', path: '/' },
+    { name: 'Bitácora', path: '/writing/' },
+    { name: article.title, path: `/writing/${article.slug}/` },
+  ]),
+];
 ---
 
 <BaseLayout
-  title={`${article.title}${article.subtitle ? `: ${article.subtitle}` : ''} — Omar Bermúdez`}
+  title={`${fullTitle} — Omar Bermúdez`}
   description={article.excerpt}
-  ogImage={article.coverImage || '/images/omar-profile.jpg'}
+  ogImage={ogImg}
+  ogImageAlt={article.title}
   ogType="article"
+  publishedTime={publishedTime}
+  section={article.category}
+  tags={article.tags}
+  jsonLd={schemas}
   showTopbar={true}
   backHref="/writing"
   backLabel="← Todas las notas"
@@ -34,7 +63,7 @@ const { Content } = await render(article.entry);
       <div class="article-hero-card">
         <div class="article-hero-media">
           <OptimizedMedia
-            src={article.coverImage || '/images/omar-profile.jpg'}
+            src={article.coverImage || DEFAULT_OG_IMAGE}
             alt={article.title}
             widths={[640, 1200, 1600]}
             sizes="(max-width: 1440px) 100vw, 1380px"

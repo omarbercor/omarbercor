@@ -1,7 +1,7 @@
 {
   "order": 5,
-  "title": "Procedural GLSL Morphing Sculpture",
-  "tagline": "Simplex 4D noise vertex displacement reacting dynamically to pointer velocity.",
+  "title": "Escultura Procedimental GLSL Reactiva",
+  "tagline": "Desplazamiento de vértices con ruido Simplex 4D reactivo a la velocidad del puntero.",
   "category": "3d-webgl",
   "categoryLabel": "3D & WebGL",
   "status": "Live Interactive",
@@ -9,12 +9,11 @@
     "WebGL Fragment Shaders",
     "Three.js",
     "GLSL",
-    "Custom Post-Processing"
+    "Post-procesado Custom"
   ],
-  "description": "An experimental organic 3D shape displaced in vertex shaders using mathematical 4D noise fields. The sculpture shifts between liquid chrome, obsidian, and matte clay based on user proximity and audio frequencies.",
-  "interactiveDetails": "Mouse inertia velocity mapping to noise frequency, chromatic aberration lens toggle, and screenshot export.",
-  "highlightMetricOrFeature": "Pure GPU-computed displacement: 0% CPU thread load",
+  "description": "Forma orgánica tridimensional deformada directamente en vertex shaders mediante campos de ruido matemático 4D. La escultura transiciona entre cromo líquido, obsidiana y arcilla mate según la proximidad e inercia del puntero.",
+  "interactiveDetails": "Mapeo de velocidad del cursor a frecuencia de ruido, selector de aberración cromática y exportación de captura.",
+  "highlightMetricOrFeature": "Cómputo 100% en GPU: 0% de carga en el hilo principal de CPU",
   "githubUrl": "https://github.com/omarbercor",
-  "liveDemoUrl": "#demo-glsl",
   "date": "2023"
 }

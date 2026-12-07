@@ -1,0 +1,39 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Button from '@/components/ui/Button.astro';
+---
+
+<BaseLayout
+  title="Página no encontrada (404) — Omar Bermúdez"
+  description="La ruta que buscas no existe o fue movida. Explora el portafolio, los casos de estudio o la bitácora técnica de Omar Bermúdez."
+  noindex={true}
+  showTopbar={true}
+  backHref="/"
+  backLabel="← Inicio"
+>
+  <main class="writing-archive-container" style="min-height: 62dvh; display: flex; flex-direction: column; justify-content: center; gap: 2rem;">
+    <header class="writing-header" style="margin-bottom: 0;">
+      <h1 class="writing-title">
+        <span class="writing-title-red text-accent-grain">404</span>
+      </h1>
+      <p class="writing-subtitle">
+        La página que buscas no existe o fue movida. Puedes volver al inicio o explorar directamente mis proyectos y notas.
+      </p>
+    </header>
+
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 1rem;">
+      <Button href="/" variant="primary" data-magnetic>
+        Volver al inicio
+      </Button>
+      <Button href="/work" variant="secondary" data-magnetic>
+        Proyectos
+      </Button>
+      <Button href="/writing" variant="secondary" data-magnetic>
+        Bitácora
+      </Button>
+      <Button href="/lab" variant="secondary" data-magnetic>
+        Lab
+      </Button>
+    </div>
+  </main>
+</BaseLayout>

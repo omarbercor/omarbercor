@@ -18,6 +18,11 @@ const DEFAULT_ORIGIN: OriginCoords = {
 
 let currentOrigin: OriginCoords = { ...DEFAULT_ORIGIN };
 let isTransitioning = false;
+let initialized = false;
+
+function prefersReducedMotion(): boolean {
+  return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
 
 export function setTransitionOrigin(x: number, y: number) {
   currentOrigin = { x, y };
@@ -45,6 +50,7 @@ function getOverlayElement(): HTMLElement | null {
 }
 
 export function playCircleLeave(origin?: OriginCoords): Promise<void> {
+  if (prefersReducedMotion()) return Promise.resolve();
   const coords = origin ?? getTransitionOrigin();
   const overlay = getOverlayElement();
   if (!overlay) return Promise.resolve();
@@ -75,6 +81,10 @@ export function playCircleLeave(origin?: OriginCoords): Promise<void> {
 }
 
 export function playCircleEnter(origin?: OriginCoords): Promise<void> {
+  if (prefersReducedMotion()) {
+    isTransitioning = false;
+    return Promise.resolve();
+  }
   const coords = origin ?? getTransitionOrigin();
   const overlay = getOverlayElement();
   if (!overlay) return Promise.resolve();
@@ -117,10 +127,12 @@ export function playCircleEnter(origin?: OriginCoords): Promise<void> {
  * Inicializa los hooks de ciclo de vida con Astro ClientRouter
  */
 export function initCircleTransitions() {
-  if (typeof document === 'undefined') return;
+  if (typeof document === 'undefined' || initialized) return;
+  initialized = true;
 
   // Intercepta la preparación de navegación para expandir el círculo antes del swap
   document.addEventListener('astro:before-preparation', (e: any) => {
+    if (prefersReducedMotion()) return;
     const originalLoader = e.loader;
     e.loader = async () => {
       await playCircleLeave();
@@ -135,9 +147,9 @@ export function initCircleTransitions() {
     }
   });
 
-  // Captura global de coordenadas en clics con data-transition="circle"
+  // Captura global de coordenadas en clics de enlaces internos
   document.addEventListener('click', (e) => {
-    const target = (e.target as HTMLElement)?.closest('a[data-transition="circle"], .rolling-item');
+    const target = (e.target as HTMLElement)?.closest('a[href], .rolling-item');
     if (target) {
       setTransitionOrigin(e.clientX, e.clientY);
     }

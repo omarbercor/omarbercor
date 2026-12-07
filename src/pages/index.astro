@@ -1,48 +1,45 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getSortedProjects, getSortedArticles } from '@/lib/collections';
+import { resolveLocalImage } from '@/lib/images';
+import { DEFAULT_OG_IMAGE, toAbsoluteUrl } from '@/config/site-seo';
+import { buildHomeSchemas } from '@/lib/seo-schema';
 import HeroStage from '@/components/home/HeroStage.astro';
 import AboutTriptych from '@/components/home/AboutTriptych.astro';
 import ManifestoStage from '@/components/home/ManifestoStage.astro';
 import SkillsTapeStage from '@/components/home/SkillsTapeStage.astro';
+import ExperienceStage from '@/components/home/ExperienceStage.astro';
 import ServicesSplitStage from '@/components/home/ServicesSplitStage.astro';
 import SelectedWorkGrid from '@/components/home/SelectedWorkGrid.astro';
-import ExperienceStage from '@/components/home/ExperienceStage.astro';
 import WritingPreviewStage from '@/components/home/WritingPreviewStage.astro';
 
 const projects = await getSortedProjects();
 const articles = await getSortedArticles();
+const canonicalUrl = toAbsoluteUrl(Astro.url.pathname, Astro.site);
+const ogImageUrl = toAbsoluteUrl(resolveLocalImage(DEFAULT_OG_IMAGE)?.src ?? DEFAULT_OG_IMAGE, Astro.site);
 ---
 
 <BaseLayout
-  title="Omar Bermúdez — Front-End Development Lead & Creative Technologist"
-  description="Portafolio técnico de Omar Bermúdez Corona. Front-End Development Lead y Creative Technologist con más de 15 años conectando dirección de arte digital con arquitectura web de alto rendimiento y marcas de escala global."
-  ogImage="/images/omar-profile.jpg"
+  title="Omar Bermúdez — Frontend Tech Lead & Desarrollador Senior Full-Stack"
+  description="Portafolio de Omar Bermúdez Corona, Frontend Tech Lead y Desarrollador Senior Full-Stack con +15 años en arquitectura web, portales de alto tráfico, Core Web Vitals, CRO, WordPress empresarial, automatización e infraestructura Cloud."
+  ogImage={DEFAULT_OG_IMAGE}
+  ogImageAlt="Omar Bermúdez — Frontend Tech Lead & Desarrollador Senior Full-Stack"
+  ogType="profile"
+  jsonLd={buildHomeSchemas(canonicalUrl, ogImageUrl)}
 >
-  <HeroStage />
-  <AboutTriptych />
-  <ManifestoStage />
-  <SkillsTapeStage />
-  <ServicesSplitStage />
-  <SelectedWorkGrid projects={projects} />
-  <ExperienceStage />
-  <WritingPreviewStage articles={articles} />
+  <main id="main-content">
+    <HeroStage />
+    <AboutTriptych />
+    <ManifestoStage />
+    <SkillsTapeStage />
+    <ExperienceStage />
+    <ServicesSplitStage />
+    <SelectedWorkGrid projects={projects} />
+    <WritingPreviewStage articles={articles} />
+  </main>
 
   <script>
-    import gsap from 'gsap';
-    import { ScrollTrigger } from 'gsap/ScrollTrigger';
-    import { initHeroEntrance, initHeroPhotoMorph, initAboutReveal } from '@/motion/hero-morph';
-    import { initManifestoReveal, initSkillsTapePin } from '@/motion/home-scroll';
-    import { initServicesTabs, initExperienceAccordion } from '@/motion/home-ui';
-
-    gsap.registerPlugin(ScrollTrigger);
-
-    initHeroEntrance();
-    initHeroPhotoMorph();
-    initAboutReveal();
-    initManifestoReveal();
-    initSkillsTapePin();
-    initServicesTabs();
-    initExperienceAccordion();
+    import { bindHomeLifecycle } from '@/motion/home-lifecycle';
+    bindHomeLifecycle();
   </script>
 </BaseLayout>

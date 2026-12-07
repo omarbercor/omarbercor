@@ -1,9 +1,9 @@
 {
   "order": 3,
-  "title": "Autonomous Scraper & Market Intelligence",
-  "tagline": "Self-healing headless scraper pipelines orchestrated via n8n and LLM extractors.",
+  "title": "Scraper Autónomo & Inteligencia de Mercado",
+  "tagline": "Pipelines de extracción resilientes orquestados con n8n y validadores de esquema mediante LLMs.",
   "category": "automation-ai",
-  "categoryLabel": "Automation & AI",
+  "categoryLabel": "Automatización & IA",
   "status": "Live Interactive",
   "techStack": [
     "n8n Workflows",
@@ -12,10 +12,9 @@
     "OpenAI / Claude API",
     "PostgreSQL"
   ],
-  "description": "An automated extraction pipeline that bypasses anti-bot heuristics, collects structured product pricing data across multiple digital retailers, and leverages LLM schema validators to normalize unstructured HTML tables into clean JSON data streams.",
-  "interactiveDetails": "Visual execution diagram, webhook triggering sandbox, and real-time payload validator viewer.",
-  "highlightMetricOrFeature": "Autonomous schema adaptation with 99.8% extraction reliability",
+  "description": "Pipeline automatizado de extracción de datos que recopila precios e información estructurada de productos en múltiples comercios digitales, utilizando validadores de esquema basados en modelos de lenguaje para normalizar tablas HTML complejas en flujos JSON limpios.",
+  "interactiveDetails": "Diagrama visual de ejecución, pruebas con disparadores webhook y visor de validación de payloads en tiempo real.",
+  "highlightMetricOrFeature": "Adaptación autónoma de esquemas con 99.8% de confiabilidad en extracción",
   "githubUrl": "https://github.com/omarbercor",
-  "liveDemoUrl": "#demo-scraper",
   "date": "2023"
 }

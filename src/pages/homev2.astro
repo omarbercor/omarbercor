@@ -11,6 +11,7 @@ import "@/styles/fonts.css";
 import "@/styles/design-tokens.css";
 import "@/styles/homev2.css";
 import { ClientRouter } from 'astro:transitions';
+import SEOHead from "@/components/layout/SEOHead.astro";
 import FilmGrainOverlay from "@/components/ui/FilmGrainOverlay.astro";
 import CircleTransitionOverlay from "@/components/ui/CircleTransitionOverlay.astro";
 import HeroV2 from "@/components/home/HeroV2.astro";
@@ -30,9 +31,11 @@ const unsplashImages = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-      Laboratorio V2: Rolling Projects 3D, Lente 10% & Grano 6% — Omar Bermúdez
-    </title>
+    <SEOHead
+      title="Laboratorio V2: Rolling Projects 3D, Lente 10% & Grano 6% — Omar Bermúdez"
+      description="Laboratorio experimental V2 de diseño, física 3D con Rapier/Three.js, galería enrollable y sistema de tokens de Omar Bermúdez."
+      noindex={true}
+    />
     <link
       rel="preload"
       href="/fonts/gloock-latin-400-normal.woff2"

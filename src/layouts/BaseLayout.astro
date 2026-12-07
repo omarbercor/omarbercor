@@ -4,7 +4,7 @@
  */
 import '@/styles/main.css';
 import { ClientRouter } from 'astro:transitions';
-import { resolveLocalImage } from '@/lib/images';
+import SEOHead from '@/components/layout/SEOHead.astro';
 import CustomCursor from '@/components/layout/CustomCursor.astro';
 import EditorialTopbar from '@/components/layout/EditorialTopbar.astro';
 import ContactFooter from '@/components/layout/ContactFooter.astro';
@@ -14,7 +14,14 @@ interface Props {
   title: string;
   description: string;
   ogImage?: string;
-  ogType?: 'website' | 'article';
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article' | 'profile';
+  canonicalPath?: string;
+  noindex?: boolean;
+  publishedTime?: string;
+  section?: string;
+  tags?: string[];
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   bodyClass?: string;
   showTopbar?: boolean;
   backHref?: string;
@@ -25,16 +32,21 @@ interface Props {
 const {
   title,
   description,
-  ogImage = '/images/omar-profile.jpg',
+  ogImage,
+  ogImageAlt,
   ogType = 'website',
+  canonicalPath,
+  noindex = false,
+  publishedTime,
+  section,
+  tags,
+  jsonLd,
   bodyClass,
   showTopbar = false,
   backHref = '/',
   backLabel = '← Inicio',
   showFooter = true,
 } = Astro.props;
-
-const resolvedOgImage = resolveLocalImage(ogImage)?.src ?? ogImage;
 ---
 
 <!doctype html>
@@ -56,13 +68,19 @@ const resolvedOgImage = resolveLocalImage(ogImage)?.src ?? ogImage;
       type="font/woff2"
       crossorigin
     />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content={ogType} />
-    <meta property="og:image" content={resolvedOgImage} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <SEOHead
+      title={title}
+      description={description}
+      ogImage={ogImage}
+      ogImageAlt={ogImageAlt}
+      ogType={ogType}
+      canonicalPath={canonicalPath}
+      noindex={noindex}
+      publishedTime={publishedTime}
+      section={section}
+      tags={tags}
+      jsonLd={jsonLd}
+    />
     <ClientRouter />
     <slot name="head" />
   </head>
@@ -74,4 +92,3 @@ const resolvedOgImage = resolveLocalImage(ogImage)?.src ?? ogImage;
     {showFooter && <ContactFooter />}
   </body>
 </html>
-

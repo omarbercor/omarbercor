@@ -1,0 +1,115 @@
+---
+/**
+ * SEOHead — Metadatos técnicos, Open Graph, Twitter Cards, Canonical y JSON-LD
+ */
+import { resolveLocalImage } from '@/lib/images';
+import {
+  DEFAULT_OG_IMAGE,
+  SITE_AUTHOR,
+  SITE_LOCALE,
+  SITE_NAME,
+  THEME_COLOR,
+  toAbsoluteUrl,
+} from '@/config/site-seo';
+
+export interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article' | 'profile';
+  canonicalPath?: string;
+  noindex?: boolean;
+  publishedTime?: string;
+  section?: string;
+  tags?: string[];
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const MIME_BY_EXT: Record<string, string> = {
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  png: 'image/png',
+  webp: 'image/webp',
+  avif: 'image/avif',
+};
+
+const {
+  title,
+  description,
+  ogImage = DEFAULT_OG_IMAGE,
+  ogImageAlt = title,
+  ogType = 'website',
+  canonicalPath,
+  noindex = false,
+  publishedTime,
+  section,
+  tags = [],
+  jsonLd,
+} = Astro.props;
+
+const canonicalUrl = toAbsoluteUrl(canonicalPath ?? Astro.url.pathname, Astro.site);
+const localImg = resolveLocalImage(ogImage);
+const rawImagePath = localImg?.src ?? ogImage;
+const absoluteOgImage = toAbsoluteUrl(rawImagePath, Astro.site);
+const imageExt = (localImg?.format ?? rawImagePath.split('.').pop() ?? '').toLowerCase();
+const ogImageType = MIME_BY_EXT[imageExt];
+
+const robotsContent = noindex
+  ? 'noindex, nofollow'
+  : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
+const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="author" content={SITE_AUTHOR.name} />
+<meta name="robots" content={robotsContent} />
+<meta name="theme-color" content={THEME_COLOR} />
+
+<link rel="canonical" href={canonicalUrl} />
+<link rel="sitemap" href="/sitemap-index.xml" />
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+<meta property="og:site_name" content={SITE_NAME} />
+<meta property="og:locale" content={SITE_LOCALE} />
+<meta property="og:type" content={ogType} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={absoluteOgImage} />
+<meta property="og:image:secure_url" content={absoluteOgImage} />
+<meta property="og:image:alt" content={ogImageAlt} />
+{localImg?.width && <meta property="og:image:width" content={String(localImg.width)} />}
+{localImg?.height && <meta property="og:image:height" content={String(localImg.height)} />}
+{ogImageType && <meta property="og:image:type" content={ogImageType} />}
+
+{ogType === 'article' && (
+  <>
+    <meta property="article:author" content={SITE_AUTHOR.name} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {section && <meta property="article:section" content={section} />}
+    {tags.map((tag) => (
+      <meta property="article:tag" content={tag} />
+    ))}
+  </>
+)}
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={absoluteOgImage} />
+<meta name="twitter:image:alt" content={ogImageAlt} />
+
+{schemas.map((schema) => (
+  <script
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify(schema).replace(/</g, '\\u003c')}
+  />
+))}
