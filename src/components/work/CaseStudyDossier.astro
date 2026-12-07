@@ -4,6 +4,7 @@
  */
 import type { ProjectItem } from '@/lib/collections';
 import Chip from '@/components/ui/Chip.astro';
+import OptimizedMedia from '@/components/ui/OptimizedMedia.astro';
 import CaseStudyFigure from '@/components/work/CaseStudyFigure.astro';
 
 interface Props {
@@ -32,12 +33,12 @@ const metaItems = [
 
   {project.heroImage && (
     <div class="case-study-main-photo-wrap">
-      <img
+      <OptimizedMedia
         src={project.heroImage}
         alt={`Exhibición de proyecto ${project.client} - ${project.title}`}
         class="case-study-main-photo"
-        loading="lazy"
-        decoding="async"
+        widths={[640, 1100, 1600]}
+        sizes="(max-width: 960px) 100vw, 900px"
       />
     </div>
   )}

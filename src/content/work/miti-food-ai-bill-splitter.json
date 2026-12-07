@@ -1,0 +1,80 @@
+{
+  "order": 1,
+  "title": "Miti.food — Plataforma Full-Stack con IA (Gemini OCR) para Dividir Cuentas en Tiempo Real",
+  "client": "Miti.food (Producto Propio)",
+  "role": "Fundador, Arquitecto Full-Stack & Frontend Tech Lead",
+  "period": "2025 – Presente",
+  "category": "Full-Stack Product, AI OCR (Gemini), Astro 7 + Next.js 16 & DevOps",
+  "tagline": "Ecosistema web de extremo a extremo para dividir cuentas de restaurante mediante escaneo de tickets con Google Gemini AI, asignación colaborativa por QR sin instalar apps, arquitectura dual Astro 7 + Next.js 16 y CI/CD en Oracle Cloud.",
+  "impactHighlight": "De fotografía de ticket a cuenta dividida por comensal en segundos con IA, cero descargas y operación automatizada en Oracle Cloud ARM64",
+  "liveUrl": "https://miti.food",
+  "heroImage": "/images/miti-hero.jpg",
+  "metrics": [
+    {
+      "label": "Extracción estructurada de platillos, cantidades y precios con Google Gemini AI y compresión previa en navegador",
+      "value": "IA + OCR"
+    },
+    {
+      "label": "Flujo colaborativo vía QR y enlace directo con soporte para invitados anónimos y cuentas registradas por tiers",
+      "value": "0 Apps"
+    },
+    {
+      "label": "Arquitectura desacoplada Astro 7 (SEO/Blog) + Next.js 16 / Prisma / PM2 desplegada con Self-Hosted Runners ARM64",
+      "value": "Dual CI/CD"
+    }
+  ],
+  "stack": [
+    "Next.js 16 & React 19",
+    "Astro 7 & TypeScript",
+    "Google Gemini AI (OCR)",
+    "Prisma ORM & SQLite",
+    "Node.js & APIs REST",
+    "PostHog & Analítica",
+    "Oracle Cloud ARM64 & CloudPanel",
+    "GitHub Actions Self-Hosted Runners"
+  ],
+  "overview": "Concepción, arquitectura de software, diseño UI/UX, desarrollo full-stack y operación en producción de Miti.food, una plataforma SaaS diseñada para resolver sin fricción la división de cuentas en restaurantes. Un usuario fotografía el ticket desde su navegador, la IA extrae cada platillo y precio en segundos, y los comensales reclaman su consumo desde un código QR con cálculo automático de impuestos y propina individual.",
+  "problem": "Dividir cuentas grupales en restaurantes genera fricción matemática, errores en propinas compartidas y resistencia cuando las apps existentes exigen descargas, registros obligatorios o captura manual renglón por renglón. Desde el punto de vista técnico, procesar tickets reales mal iluminados o arrugados exige un pipeline OCR confiable con control estricto de costos de tokens por IP/sesión y una interfaz móvil ultrarrápida para múltiples comensales simultáneos.",
+  "solution": "Se diseñó una arquitectura dual desacoplada: el portal público y blog editorial en Astro 7 (miti.food) maximizan velocidad y SEO orgánico, mientras la aplicación interactiva en Next.js 16, React 19 y Prisma ORM (app.miti.food) orquesta sesiones por alias, escaneo asistido por @google/genai con compresión previa en cliente, base de datos SQLite y despliegue continuo automatizado con runners propios en Oracle Cloud.",
+  "challenges": [
+    "OCR Confiable con Google Gemini AI y Control de Cuotas: Integración de @google/genai sobre imágenes comprimidas en el navegador (browser-image-compression), acompañada de modelos Prisma dedicados (ScanRateLimit, TierConfig y AiTokenLog) para auditar consumo de tokens y prevenir abuso de API.",
+    "Colaboración en Tiempo Real Sin Fricción: Modelado relacional de Ticket, Item, TicketConsumer y Assignment para soportar múltiples personas reclamando fracciones de platillos desde QR o enlace directo, con propinas personalizadas por comensal y autenticación progresiva (invitado anónimo a cuenta registrada con bcryptjs).",
+    "Arquitectura Dual Orientada a Producto (SEO + App): Separación física entre miti_web_astro (landing estática, blog y sitemaps a 100/100 CWV) y miti_node (Next.js App Router + APIs REST + QR dinámico + animaciones Lottie y onboarding guiado con Driver.js + telemetría PostHog).",
+    "Infraestructura Soberana y CI/CD en Oracle Cloud ARM64: Despliegue automatizado mediante GitHub Actions Self-Hosted Runners dedicados sobre Ubuntu ARM64 y CloudPanel, con reverse proxy Nginx, túneles seguros y gestión de procesos PM2."
+  ],
+  "results": [
+    "Producto vivo en producción (miti.food y app.miti.food) con cobertura completa de principio a fin: ideación, base de datos, IA, frontend y DevOps.",
+    "Experiencia móvil instantánea sin descargas ni registros forzosos para los invitados que escanean el QR en mesa.",
+    "Despliegues reproducibles y cero tiempo de inactividad gestionados mediante pipelines independientes para la web estática y la aplicación Node.js."
+  ],
+  "architectureNotes": [
+    "Modelado de datos en Prisma ORM (TierConfig, User, Ticket, Item, TicketConsumer, Assignment, ScanRateLimit y AiTokenLog).",
+    "APIs REST en Next.js App Router (/api/scan, /api/tickets, /api/auth, /api/user y /api/restaurant-types).",
+    "Landing editorial y estrategia de contenidos en Astro 7 (@astrojs/sitemap, Schema.org WebApplication y activos WebP/Lottie).",
+    "Operación en Oracle Cloud ARM64 + CloudPanel + PM2 con runners locales dedicados de GitHub Actions."
+  ],
+  "businessValue": "Demuestra capacidad integral para concebir, construir, optimizar y operar un producto digital completo con IA generativa, arquitectura full-stack moderna e infraestructura propia en producción.",
+  "keyArtifacts": [
+    "Prisma Schema & Rate-Limiting / Token Audit Layer",
+    "Gemini AI Ticket OCR Pipeline + Client Compression",
+    "Dual Astro 7 + Next.js 16 Self-Hosted CI/CD Architecture"
+  ],
+  "gallery": [
+    {
+      "url": "/images/miti-01.webp",
+      "caption": "Flujo colaborativo en mesa: cada comensal selecciona únicamente lo que consumió desde su celular"
+    },
+    {
+      "url": "/images/miti-02.webp",
+      "caption": "Cálculo automático de gastos compartidos, impuestos y propinas personalizadas sin errores"
+    },
+    {
+      "url": "/images/miti-03.webp",
+      "caption": "Compartición instantánea de la cuenta digital y enlace por QR o WhatsApp sin instalar apps"
+    },
+    {
+      "url": "/images/miti-04.webp",
+      "caption": "Liquidación transparente por persona lista para transferir al instante al anfitrión"
+    }
+  ]
+}

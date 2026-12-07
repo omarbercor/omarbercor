@@ -25,6 +25,7 @@
 - [Laboratorio Técnico (Lab)](https://omarbercor.com/lab): Prototipos interactivos en WebGL, físicas 3D, scrapers autónomos y telemetría.
 
 ## Casos de Estudio Destacados
+- [Miti.food](https://omarbercor.com/work/miti-food-ai-bill-splitter): Plataforma Full-Stack con Google Gemini AI (OCR), Next.js 16, Astro 7, Prisma ORM y CI/CD en Oracle Cloud ARM64 para dividir cuentas en tiempo real.
 - [Corona Capital 2011](https://omarbercor.com/work/corona-capital-2011): Revelación de cartel en tiempo real y 30+ micro-entornos a pantalla completa para 80K+ asistentes.
 - [Ford Fiesta WRC Team](https://omarbercor.com/work/ford-fiesta-wrc-team): Experiencia interactiva móvil y arquitectura de campaña para Ford México (Bronce Mobile).
 - [Guitar Hero Sprite Rich Media](https://omarbercor.com/work/guitar-hero-sprite-richmedia): Pieza interactiva Rich Media y dinámicas de juego para Coca-Cola / Sprite.

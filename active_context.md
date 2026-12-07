@@ -1,4 +1,4 @@
-> Last Updated: 2026-12-07 | Version: 5.1 | Fase: Producción Live — CloudPanel Oracle 001 + Local Runner ARM64 CI/CD
+> Last Updated: 2026-12-07 | Version: 5.2 | Fase: Producción Live — Miti.food como Caso #1 en Portafolio
 
 # Active Context — RAM y Memoria Persistente del Proyecto
 
@@ -12,14 +12,12 @@
 ## 🗓️ Última Actualización
 
 - **Fecha**: 2026-12-07
-- **Sesión (Lanzamiento a Producción `omarbercor.com`)**:
-  1. **Limpieza quirúrgica de WordPress en `ooo-001-oracle`**:
-     - Eliminados los archivos/carpetas de WordPress en `/home/omarbercor/htdocs/omarbercor.com/` preservando intactas las carpetas `01_assets/`, `lab/`, `varios/` y `work/`.
-  2. **Self-Hosted Runner ARM64 + CI/CD**:
-     - Instalado y activo el servicio systemd `actions.runner.omarbercor-omarbercor.prod-oracle-omarbercor.service` bajo el usuario `omarbercor` (`arm64`).
-     - Creado `.github/workflows/deploy-production.yml` (`push` a `main`) que compila en limpio y sincroniza `./dist/` con `rsync --delete` excluyendo todas las carpetas heredadas preservadas.
-  3. **Ajuste de Nginx (`omarbercor.com.conf`)**:
-     - Priorizado `index index.html index.php;`, configurado `error_page 404 /404.html;` + `try_files $uri $uri/ =404;` y añadida extensión `.avif` a caché estática (manteniendo soporte PHP para demos heredadas).
+- **Sesión (Incorporación de Miti.food como Caso #1)**:
+  1. **Nuevo Caso de Estudio #1 (`Miti.food`)**:
+     - Creado `src/content/work/miti-food-ai-bill-splitter.json` (`order: 1`) cubriendo arquitectura dual Astro 7 + Next.js 16 / React 19, Google Gemini AI (OCR), Prisma ORM + SQLite (`ScanRateLimit`, `AiTokenLog`), QR colaborativo en tiempo real, PostHog y CI/CD en Oracle Cloud ARM64.
+     - Reordenados los 5 proyectos previos (`order: 2..6`).
+     - Descargadas imágenes oficiales (`miti-hero.jpg`, `miti-01.webp`..`miti-04.webp`) en `src/assets/images/` y actualizado `CaseStudyDossier.astro` para usar `<OptimizedMedia>`.
+  2. **Sincronización GEO**: Agregado `Miti.food` como primer caso destacado en `public/llms.txt`.
 - **Estado**: 🟢 Producción Live (`https://omarbercor.com` con CI/CD automático en `main`).
 
 ---
@@ -30,16 +28,15 @@
 2. ✅ **Sprint Rendimiento, CWV & Activos (`1A`)**: Completado al 100%.
 3. ✅ **Sprint SEO Técnico, OG Tags & GEO (`llms.txt`)**: Completado al 100% (`site`, `@astrojs/sitemap`, `<SEOHead />`, JSON-LD, `robots.txt`, `llms.txt`).
 4. ✅ **Unificación CV → Home & QA Pre-Despliegue**: `[DEBT-006]` y `[DEBT-007]` cerrados + `404.astro`.
-5. ✅ **Despliegue & CI/CD en `omarbercor.com`**: Runner ARM64 + Workflow GitHub Actions + Nginx configurados.
+5. ✅ **Despliegue, CI/CD & Caso Miti.food #1**: Runner ARM64 + Nginx + `Miti.food` en primer lugar de Proyectos.
 
 ---
 
 ## ✅ Completado en Esta Sesión
 
-1. **Limpieza WordPress**: Removido core de WordPress preservando `01_assets/`, `lab/`, `varios/` y `work/`.
-2. **Runner Local ARM64**: Registrado y corriendo como servicio systemd bajo `omarbercor`.
-3. **Pipeline `.github/workflows/deploy-production.yml`**: Despliegue automático con exclusiones exactas de `rsync`.
-4. **Nginx vHost**: Actualizado y recargado sin errores para servir Astro estático + `404.html`.
+1. **Caso de Estudio Miti.food (`order: 1`)**: Ficha técnica completa destacando Next.js 16, Astro 7, Gemini AI OCR, Prisma, Analítica y DevOps ARM64.
+2. **Reordenamiento de Proyectos**: `Miti.food` (#1) → `Corona Capital` (#2) → `Ford WRC` (#3) → `Sprite` (#4) → `Vive Latino` (#5) → `Vivir Mejor Walmart` (#6).
+3. **Fix en `CaseStudyDossier.astro`**: Imagen principal migrada a `<OptimizedMedia>` (AVIF/WebP).
 
 ---
 
@@ -48,7 +45,7 @@
 | Módulo / Ruta | Estado | Notas |
 | :--- | :--- | :--- |
 | **Producción (`https://omarbercor.com`)** | 🟢 Live + CI/CD | Cada `git push` a `main` compila y publica automáticamente vía runner local ARM64. |
-| **Home V1 (`/`) + Work / Writing / Lab** | 🟢 Production Ready | Ciclo GSAP limpio, WCAG/ARIA, SEO/OG completo, contenido español y JSON-LD. |
+| **Casos de Estudio (`/work`)** | 🟢 6 Proyectos | Liderado por **Miti.food** (`#1`) + 5 cuentas globales AAA (`#2..#6`). |
 | **Carpetas Heredadas (`/01_assets`, `/lab/*`, `/varios`, `/work/*`)** | 🟢 Protegidas | Excluidas explícitamente en `.github/workflows/deploy-production.yml`. |
 | **Laboratorio V2 (`/homev2`)** | 🟡 Experimental (`noindex`) | Excluido de `sitemap-0.xml` y `robots.txt`. |
 
@@ -64,5 +61,5 @@
 
 ## 📋 Próximas Acciones
 
-1. Monitorear el primer despliegue automático tras `git push origin main`.
+1. Confirmar el despliegue de `Miti.food` en `https://omarbercor.com/work/miti-food-ai-bill-splitter/`.
 2. Reemplazar `src/assets/images/omar-bermudez-frontend-lead.jpg` por una versión HD (`1080×1080` o `1200×630`) cuando se cuente con ella.
